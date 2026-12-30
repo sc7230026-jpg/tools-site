@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   },
   description: defaultDescription,
   authors: [{ name: "RetireSmart Team" }],
+  verification: {
+    google: "vaPQiChvaPdvMnNTH7U61Bi6fpdKjlWfwpv-FS4q0qM",
+  },
   creator: siteName,
   publisher: siteName,
   formatDetection: {
