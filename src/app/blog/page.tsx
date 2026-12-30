@@ -14,9 +14,9 @@ import { articles } from "@/lib/blog";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "401(k) Guides: Match, Roth vs Traditional, Vesting & Withdrawals",
+  title: "401(k) Guides: Match, Roth, Limits & Vesting",
   description:
-    "Plain-English 401(k) guides and retirement planning resources: maximizing your employer match, Traditional vs. Roth tax brackets, the 4% withdrawal rule, and vesting schedules — with 2026–2027 IRS limits and sources.",
+    "Plain-English 401(k) guides: employer match, Roth vs. Traditional, 2026–2027 IRS limits, average balances, the 4% rule and vesting — with sources.",
   path: "/blog",
 });
 
@@ -46,6 +46,9 @@ export default function BlogHubPage() {
               "@type": "BlogPosting",
               headline: art.title,
               description: art.excerpt,
+              image: absoluteUrl("/opengraph-image"),
+              datePublished: art.datePublished,
+              dateModified: art.dateModified,
               url: absoluteUrl(`/blog/${art.slug}`),
               author: { "@type": "Organization", name: "RetireSmart Team" },
             })),

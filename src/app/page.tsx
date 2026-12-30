@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   TrendingUp,
   Clock,
-  ChevronRight,
   BadgeCheck,
   Lock,
   Zap,
@@ -18,15 +17,14 @@ import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Free 401(k) Calculator — Employer Match, Roth vs Traditional",
+    title: "Free 401(k) Calculator with Employer Match",
   description:
-    "Free 401(k) calculator: project your retirement savings growth with employer match, compare Roth vs Traditional after tax, and see monthly income using 2026–2027 IRS limits.",
+    "Free 401(k) calculator: project growth with employer match, compare Roth vs Traditional after tax, and see monthly income with 2026–2027 IRS limits.",
     path: "/",
   }),
   // Same-segment title: the layout template does not apply here.
   title: {
-    absolute:
-      "Free 401(k) Calculator — Employer Match, Roth vs Traditional | RetireSmart",
+    absolute: "Free 401(k) Calculator with Employer Match | RetireSmart",
   },
 };
 
@@ -59,35 +57,33 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
 
-      {/* ── Schema Markup ───────────────────────────────── */}
+      {/* ── Schema Markup ─────────────────────────────────
+          The homepage is the primary tool page, so the WebApplication
+          url is "/" (the /calculator page carries its own schema).
+          No rating: we have no real reviews to cite. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
+            "@type": "WebApplication",
             name: "RetireSmart 401(k) Calculator",
-            operatingSystem: "All",
+            url: absoluteUrl("/"),
             applicationCategory: "FinanceApplication",
+            operatingSystem: "All",
+            browserRequirements: "Requires JavaScript",
             description:
               "Free 401(k) calculator with employer match, Roth vs Traditional after-tax comparison, inflation-adjusted monthly income, and 2026–2027 IRS contribution limits.",
-            url: absoluteUrl("/calculator"),
-            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          }),
-        }}
-      />
-
-      {/* ── Breadcrumb Schema ───────────────────────────── */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-              { "@type": "ListItem", position: 2, name: "401(k) Calculator", item: absoluteUrl("/calculator") },
+            image: absoluteUrl("/opengraph-image"),
+            publisher: { "@id": absoluteUrl("/#organization") },
+            featureList: [
+              "401(k) growth projection with employer match",
+              "Roth vs Traditional after-tax comparison",
+              "2026 IRS contribution limits applied",
+              "Inflation-adjusted monthly retirement income",
+              "Year-by-year breakdown table",
             ],
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           }),
         }}
       />
@@ -108,18 +104,6 @@ export default function Home() {
         />
 
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-
-          {/* Breadcrumb nav — SEO + UX */}
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-10 flex items-center gap-2 text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest"
-          >
-            <Link href="/" className="hover:text-accent transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3 w-3" aria-hidden="true" />
-            <span className="text-accent">401(k) Calculator</span>
-          </nav>
 
           {/* Hero header — tool identity above the fold */}
           <div className="mb-12 max-w-3xl">
@@ -154,8 +138,51 @@ export default function Home() {
             ))}
           </div>
 
+          {/* ── QUICK ANSWERS — answer-first summary ── */}
+          <div className="mb-12 bg-white rounded-2xl border border-slate-100 shadow-soft p-6">
+            <h2 className="text-xl font-black text-primary mb-4 tracking-tight">
+              Quick Answers: 401(k) Limits, Match, and a Worked Example
+            </h2>
+            <ul className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+              <li>
+                <strong className="text-primary">2026 limit:</strong> you can contribute up to{" "}
+                <strong className="text-primary">$24,500</strong> to a 401(k) in 2026 ($32,500 at
+                age 50+ with the $8,000 catch-up; $35,750 at ages 60–63), per IRS Notice 2025-67.
+              </li>
+              <li>
+                <strong className="text-primary">2027 limit:</strong> the IRS has announced a{" "}
+                <strong className="text-primary">$25,500</strong> employee limit for 2027 ($34,000
+                at age 50+). This calculator applies the 2026 limits; see our{" "}
+                <Link href="/blog/401k-contribution-limits" className="font-bold text-accent hover:underline">
+                  401(k) contribution limits guide
+                </Link>{" "}
+                for both years in full.
+              </li>
+              <li>
+                <strong className="text-primary">Employer match example:</strong> the most common
+                formula is 50% on the first 6% of pay (Vanguard, <em>How America Saves 2026</em>).
+                On an $80,000 salary, contributing $4,800 a year (6%) earns a $2,400 employer match.
+              </li>
+              <li>
+                <strong className="text-primary">Default scenario:</strong> with this
+                calculator&apos;s defaults — age 30 retiring at 65, $25,000 saved, $800 a month, a
+                $95,000 salary, a 50% match on up to 6% of pay, and a 7% annual return — the
+                projected balance at 65 is <strong className="text-primary">$2,119,569</strong>{" "}
+                before withdrawal tax. Change any input below to model your own situation.
+              </li>
+            </ul>
+            <p className="text-xs text-muted-foreground mt-4">
+              Educational estimates based on the assumptions shown — not financial advice. See
+              our{" "}
+              <Link href="/disclaimer" className="font-bold text-accent hover:underline">
+                disclaimer
+              </Link>
+              .
+            </p>
+          </div>
+
           {/* ── CALCULATOR — the main product ── */}
-          <div id="calculator">
+          <div id="calculator" className="scroll-mt-24">
             <Calculator />
           </div>
 
@@ -193,6 +220,54 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── TOOLS HUB — all calculators ─────────────────── */}
+      <section
+        className="py-16 bg-white"
+        aria-labelledby="tools-heading"
+      >
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <h2
+            id="tools-heading"
+            className="text-2xl font-black text-primary text-center mb-10 tracking-tight"
+          >
+            Free 401(k) Calculators
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                href: "/",
+                title: "401(k) Calculator",
+                desc: "Project your balance at retirement with employer match and Roth vs. Traditional after tax.",
+              },
+              {
+                href: "/calculator",
+                title: "401(k) Growth Calculator",
+                desc: "The same projection with detailed guidance on match inputs, returns, and assumptions.",
+              },
+              {
+                href: "/401k-withdrawal-calculator",
+                title: "401(k) Withdrawal Calculator",
+                desc: "Estimate what you keep after income tax and any early-withdrawal penalty, versus the 20% withholding.",
+              },
+              {
+                href: "/rmd-calculator",
+                title: "RMD Calculator",
+                desc: "Work out your required minimum distribution from your age and prior year-end balance.",
+              },
+            ].map(({ href, title, desc }) => (
+              <Link
+                key={href}
+                href={href}
+                className="block p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-accent/40 transition-colors"
+              >
+                <h3 className="font-bold text-primary mb-1">{title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── EEAT TRUST BAR ──────────────────────────────── */}
       <section className="py-12 bg-slate-50/50 border-b border-slate-100" aria-label="Expertise and Trust">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
@@ -207,7 +282,7 @@ export default function Home() {
                 </p>
                 <p className="font-bold text-primary">RetireSmart Team</p>
                 <p className="text-xs text-muted-foreground">
-                  2026 IRS limits applied (2027 limits explained below), employer match and withdrawal tax, modelled in your browser
+                  2026 IRS limits applied (2027 limits explained below), employer match and withdrawal tax, modeled in your browser
                 </p>
               </div>
             </div>

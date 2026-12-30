@@ -71,7 +71,7 @@ export const articleSectionsA: Record<
       heading: "Compare your marginal rate now with your rate in retirement",
       paragraphs: [
         "Use your marginal rate, the rate on your next dollar of income, not your average rate across all your income. A traditional contribution saves tax at today's marginal rate, because it removes dollars from the top of your income. In retirement, traditional withdrawals sit alongside Social Security, pensions, rental income, and other sources, so the rate on those withdrawals depends on how much other income fills your lower brackets first. Estimate that future rate from the income you realistically expect, not from a guess about tax law decades away.",
-        "As a rough guide, traditional tends to suit savers who are taxed heavily today and expect lower income in retirement. Roth tends to suit savers in low-rate years, such as early in a career, during a temporary income dip, or before an expected jump in earnings, who expect higher rates later. State taxes matter too: contributing while living in a high-tax state and withdrawing in a low-tax state favours traditional, and the reverse favours Roth.",
+        "As a rough guide, traditional tends to suit savers who are taxed heavily today and expect lower income in retirement. Roth tends to suit savers in low-rate years, such as early in a career, during a temporary income dip, or before an expected jump in earnings, who expect higher rates later. State taxes matter too: contributing while living in a high-tax state and withdrawing in a low-tax state favors traditional, and the reverse favors Roth.",
       ],
     },
     {

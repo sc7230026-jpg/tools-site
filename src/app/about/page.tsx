@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/site";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About RetireSmart",
+  title: "About & Methodology",
   description:
-    "About RetireSmart: how our free 401(k) calculator works, the assumptions behind it, how we check figures against IRS publications, and what the tool does not model.",
+    "How the free RetireSmart 401(k) calculator works: its assumptions, how figures are checked against IRS publications, and what it does not model.",
   path: "/about",
 });
 
@@ -54,7 +54,7 @@ export default function AboutPage() {
                 the retirement rate you choose. It does not model investment
                 fees, Social Security, or state taxes, and a single assumed
                 return is not a prediction. In Roth mode the whole balance,
-                including the employer match, is modelled as tax-free on
+                including the employer match, is modeled as tax-free on
                 withdrawal; in most real plans the match is pre-tax, so Roth
                 results can overstate the tax-free share. We are not
                 financial advisors, and the projections are educational
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 {[
                   { icon: Zap, title: "Deterministic Model", desc: "Results update as you type. One assumed return, projected year by year — no Monte Carlo simulation and no market prediction." },
                   { icon: ShieldCheck, title: "Private by Design", desc: "Calculations run in your browser. The numbers you enter are not sent to a server by the calculator." },
-                  { icon: Heart, title: "Honest Limits", desc: "Assumptions are shown next to the results. Fees, Social Security, and state taxes are not modelled, and we say so." },
+                  { icon: Heart, title: "Honest Limits", desc: "Assumptions are shown next to the results. Fees, Social Security, and state taxes are not modeled, and we say so." },
                   { icon: Globe, title: "Checked Against the IRS", desc: "Limits and tax figures are checked against IRS publications and reviewed each November, when the IRS announces the next year's numbers." }
                 ].map((item, i) => (
                   <Card key={i} className="border-border/50 shadow-sm hover:shadow-xl transition-all duration-300 rounded-[1.5rem]">

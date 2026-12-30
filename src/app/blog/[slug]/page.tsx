@@ -6,8 +6,20 @@ import { ArrowRight, ChevronRight, Clock } from "lucide-react";
 import { articles, getArticle } from "@/lib/blog";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
+}
+
+/** Formats an ISO date (YYYY-MM-DD) for display, e.g. "December 30, 2026". */
+function formatDate(isoDate: string): string {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 /** Renders [label](href) links inside article paragraph text. */
@@ -50,6 +62,9 @@ export async function generateMetadata({
     description: article.excerpt,
     path: `/blog/${article.slug}`,
     type: "article",
+    publishedTime: article.datePublished,
+    modifiedTime: article.dateModified,
+    section: article.category,
   });
 }
 
@@ -62,6 +77,15 @@ export default async function BlogArticlePage({
   const article = getArticle(slug);
   if (!article) notFound();
 
+  const relatedArticles = articles
+    .filter((other) => other.slug !== article.slug)
+    .sort(
+      (a, b) =>
+        Number(b.category === article.category) -
+        Number(a.category === article.category),
+    )
+    .slice(0, 3);
+
   return (
     <div className="min-h-screen bg-background">
       <script
@@ -72,14 +96,59 @@ export default async function BlogArticlePage({
             "@type": "BlogPosting",
             headline: article.title,
             description: article.excerpt,
-            dateModified: "2026-12-30",
+            image: absoluteUrl("/opengraph-image"),
+            datePublished: article.datePublished,
+            dateModified: article.dateModified,
             url: absoluteUrl(`/blog/${article.slug}`),
-            author: { "@type": "Organization", name: "RetireSmart Team" },
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": absoluteUrl(`/blog/${article.slug}`),
+            },
+            articleSection: article.category,
+            inLanguage: "en-US",
+            author: {
+              "@type": "Organization",
+              "@id": absoluteUrl("/#organization"),
+              name: "RetireSmart Team",
+            },
             publisher: {
               "@type": "Organization",
+              "@id": absoluteUrl("/#organization"),
               name: "RetireSmart",
-              logo: absoluteUrl("/logo.svg"),
+              logo: {
+                "@type": "ImageObject",
+                url: absoluteUrl("/logo.svg"),
+              },
             },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: absoluteUrl("/"),
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Blog",
+                item: absoluteUrl("/blog"),
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: article.title,
+                item: absoluteUrl(`/blog/${article.slug}`),
+              },
+            ],
           }),
         }}
       />
@@ -102,7 +171,7 @@ export default async function BlogArticlePage({
               Blog
             </Link>
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
-            <span className="text-accent">{article.category}</span>
+            <span aria-current="page" className="text-accent">{article.title}</span>
           </nav>
 
           <span className="inline-block px-3.5 py-1.5 rounded-xl bg-accent/10 text-accent text-xs font-black uppercase tracking-wider">
@@ -123,7 +192,8 @@ export default async function BlogArticlePage({
               <p className="text-xs font-black text-primary">RetireSmart Team</p>
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-1">
                 <Clock className="h-3 w-3" aria-hidden="true" />
-                {article.readTime} · Last updated December 30, 2026
+                {article.readTime} · Published {formatDate(article.datePublished)} · Last updated{" "}
+                {formatDate(article.dateModified)}
               </p>
             </div>
           </div>
@@ -146,9 +216,95 @@ export default async function BlogArticlePage({
                     {renderParagraph(paragraph)}
                   </p>
                 ))}
+                {section.table && (
+                  <div className="overflow-x-auto mb-4">
+                    <table className="w-full text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                      <caption className="text-left text-xs font-bold text-muted-foreground uppercase tracking-widest py-3">
+                        {section.table.caption}
+                      </caption>
+                      <thead>
+                        <tr className="bg-slate-50">
+                          {section.table.headers.map((header) => (
+                            <th
+                              key={header}
+                              scope="col"
+                              className="text-left font-black text-primary px-4 py-3 border-b border-slate-200"
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr
+                            key={row.join("|")}
+                            className="border-b border-slate-100 last:border-b-0"
+                          >
+                            {row.map((cell, cellIndex) =>
+                              cellIndex === 0 ? (
+                                <th
+                                  key={cellIndex}
+                                  scope="row"
+                                  className="text-left font-bold text-primary px-4 py-3"
+                                >
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td
+                                  key={cellIndex}
+                                  className="text-muted-foreground px-4 py-3"
+                                >
+                                  {cell}
+                                </td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </section>
             ))}
           </article>
+
+          <section aria-labelledby="related-heading" className="mt-16">
+            <h2
+              id="related-heading"
+              className="text-2xl font-black text-primary mb-6 tracking-tight"
+            >
+              Related Guides
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {relatedArticles.map((related) => (
+                <article
+                  key={related.slug}
+                  className="bg-white rounded-3xl border border-slate-200 shadow-soft overflow-hidden hover:shadow-premium hover:border-slate-300 transition-all flex flex-col justify-between"
+                >
+                  <div className="p-6 space-y-4">
+                    <span className="inline-block px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-muted-foreground text-[10px] font-black uppercase tracking-wider">
+                      {related.category}
+                    </span>
+                    <h3 className="text-lg font-black text-primary leading-snug tracking-tight hover:text-accent transition-colors">
+                      <Link href={`/blog/${related.slug}`}>{related.title}</Link>
+                    </h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {related.excerpt}
+                    </p>
+                  </div>
+                  <div className="p-6 pt-0 mt-auto">
+                    <Link
+                      href={`/blog/${related.slug}`}
+                      className="flex items-center gap-1.5 text-xs font-black text-accent uppercase tracking-widest hover:translate-x-1 transition-transform"
+                    >
+                      Read Guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
 
           <div className="mt-16 bg-primary rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
             <div className="space-y-4 relative z-10 max-w-lg">

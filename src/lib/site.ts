@@ -31,6 +31,12 @@ interface PageMetaOptions {
   /** Site-relative path, e.g. "/about". */
   path: string;
   type?: "website" | "article";
+  /** Article only: ISO publish date for og:article:published_time. */
+  publishedTime?: string;
+  /** Article only: ISO modified date for og:article:modified_time. */
+  modifiedTime?: string;
+  /** Article only: section/category for og:article:section. */
+  section?: string;
 }
 
 /**
@@ -42,27 +48,39 @@ export function pageMetadata({
   description,
   path,
   type = "website",
+  publishedTime,
+  modifiedTime,
+  section,
 }: PageMetaOptions): Metadata {
+  const openGraphBase = {
+    title: `${title} | ${siteName}`,
+    description,
+    url: absoluteUrl(path),
+    siteName,
+    locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "RetireSmart 401(k) Retirement Calculator",
+      },
+    ],
+  };
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: {
-      title: `${title} | ${siteName}`,
-      description,
-      url: absoluteUrl(path),
-      siteName,
-      locale: "en_US",
-      type,
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: "RetireSmart 401(k) Retirement Calculator",
-        },
-      ],
-    },
+    openGraph:
+      type === "article"
+        ? {
+            ...openGraphBase,
+            type: "article" as const,
+            publishedTime,
+            modifiedTime,
+            section,
+          }
+        : { ...openGraphBase, type: "website" as const },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${siteName}`,

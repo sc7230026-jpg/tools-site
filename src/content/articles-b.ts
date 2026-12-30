@@ -25,7 +25,7 @@ export const articleSectionsB: Record<string, { heading: string; paragraphs: str
       heading: "Where the rule can fall short",
       paragraphs: [
         "Sequence-of-returns risk is the central hazard. Poor market returns early in retirement, combined with steady withdrawals, do far more damage than the same poor returns late in retirement, because you are selling assets at low prices and leaving less invested to recover. The historical studies include bad sequences, which is their strength, but a future sequence worse than the historical worst would break a rigid 4% plan.",
-        "Other caveats are easy to overlook. The research is based largely on US market history, which was unusually favourable over the past century. It generally does not account for investment fees, which reduce what your portfolio keeps, or for taxes, which reduce what you can spend. And it assumes spending rises smoothly with inflation, while real spending often starts higher, dips in the middle years, and can rise again with healthcare costs. A plan built on one percentage cannot capture any of that on its own.",
+        "Other caveats are easy to overlook. The research is based largely on US market history, which was unusually favorable over the past century. It generally does not account for investment fees, which reduce what your portfolio keeps, or for taxes, which reduce what you can spend. And it assumes spending rises smoothly with inflation, while real spending often starts higher, dips in the middle years, and can rise again with healthcare costs. A plan built on one percentage cannot capture any of that on its own.",
       ],
     },
     {

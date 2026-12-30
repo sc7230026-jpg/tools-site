@@ -3,18 +3,60 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Calculator } from "@/components/calculator/Calculator";
-import { pageMetadata } from "@/lib/site";
+import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "401(k) Calculator with Employer Match — Contribution & Growth",
+  title: "401(k) Growth Calculator with Employer Match",
   description:
-    "Project 401(k) contribution and investment growth with your employer match included, compare Roth vs Traditional after tax, and check your inputs against the 2026 IRS limits.",
+    "Project 401(k) growth with your employer match included, compare Roth vs Traditional after tax, and check inputs against the 2026 IRS limits.",
   path: "/calculator",
 });
 
 export default function CalculatorPage() {
   return (
     <div className="min-h-screen bg-background">
+      {/* WebApplication schema for this tool page (no rating: no real
+          reviews to cite) + BreadcrumbList matching the visible trail. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              name: "RetireSmart 401(k) Growth Calculator with Employer Match",
+              url: absoluteUrl("/calculator"),
+              applicationCategory: "FinanceApplication",
+              operatingSystem: "All",
+              browserRequirements: "Requires JavaScript",
+              description:
+                "Project 401(k) contribution and investment growth with employer match, compare Roth vs Traditional after tax, and check inputs against the 2026 IRS limits.",
+              image: absoluteUrl("/opengraph-image"),
+              publisher: { "@id": absoluteUrl("/#organization") },
+              featureList: [
+                "401(k) growth projection with employer match",
+                "Roth vs Traditional after-tax comparison",
+                "2026 IRS contribution limits applied",
+                "Year-by-year breakdown table",
+              ],
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "401(k) Calculator",
+                  item: absoluteUrl("/calculator"),
+                },
+              ],
+            },
+          ]),
+        }}
+      />
       <section className="pt-24 pb-20 relative overflow-hidden" aria-labelledby="calculator-heading">
         <div
           aria-hidden="true"
@@ -49,7 +91,7 @@ export default function CalculatorPage() {
             </p>
           </div>
 
-          <div id="calculator">
+          <div id="calculator" className="scroll-mt-24">
             <Calculator />
           </div>
 
@@ -80,10 +122,10 @@ export default function CalculatorPage() {
               no year-end true-up.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed mb-4">
-              Your <strong className="text-primary">monthly contribution</strong> is modelled
+              Your <strong className="text-primary">monthly contribution</strong> is modeled
               as a fixed dollar amount. It does not rise automatically with your
               salary, so if you enter 3% salary growth and leave the contribution
-              unchanged, you are effectively modelling a contribution that
+              unchanged, you are effectively modeling a contribution that
               shrinks as a percentage of pay — raise the monthly figure to test
               saving a steady share of a growing salary. Employee contributions
               are capped at the 2026 IRS limit of $24,500 ($32,500 at age 50+,
@@ -97,7 +139,7 @@ export default function CalculatorPage() {
               illustrations for a stock-heavy portfolio often use 5–8% a year
               before inflation, with lower assumptions for bond-heavy portfolios
               or shorter horizons. That range is an assumption to test, not a
-              promise of what markets will do. Fund fees are not modelled
+              promise of what markets will do. Fund fees are not modeled
               separately, so lower the return you enter by roughly your
               funds&apos; annual fee percentage. The{" "}
               <strong className="text-primary">inflation</strong> input converts the estimated
@@ -116,7 +158,7 @@ export default function CalculatorPage() {
               contributions, one flat retirement tax rate — the rate you enter —
               is applied to the whole balance, whereas real withdrawals are
               taxed year by year through the brackets. In Roth mode the entire
-              balance, including the employer match, is modelled as tax-free;
+              balance, including the employer match, is modeled as tax-free;
               in reality match money is usually pre-tax unless your plan allows
               Roth employer contributions, so the Roth result can overstate the
               after-tax amount if your match is pre-tax. The match is assumed

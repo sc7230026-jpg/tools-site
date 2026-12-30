@@ -5,7 +5,7 @@ import { contactEmail, pageMetadata } from "@/lib/site";
 import { ContactForm } from "@/components/shared/ContactForm";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact RetireSmart",
+  title: "Contact",
   description:
     "Contact RetireSmart with questions or corrections about the 401(k) calculator and guides.",
   path: "/contact",
@@ -42,7 +42,7 @@ export default function ContactPage() {
             <div className="lg:col-span-4 space-y-12">
               <div className="space-y-8">
                 <div className="space-y-4">
-                  <h3 className="text-xs font-black text-primary uppercase tracking-[0.2em]">Contact Channels</h3>
+                  <h2 className="text-xs font-black text-primary uppercase tracking-[0.2em]">Contact Channels</h2>
                   <div className="space-y-6">
                     <div className="flex items-start gap-4">
                       <div className="p-2.5 bg-slate-50 rounded-lg text-primary">
@@ -80,7 +80,7 @@ export default function ContactPage() {
               </div>
 
               <div className="p-8 bg-slate-50 rounded-[2rem] space-y-4">
-                <h4 className="text-lg font-bold text-primary">Check the Math</h4>
+                <h3 className="text-lg font-bold text-primary">Check the Math</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   The calculator&apos;s source code is public, including the
                   projection engine and its unit tests.

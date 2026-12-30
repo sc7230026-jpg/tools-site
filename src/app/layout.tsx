@@ -36,7 +36,8 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: { canonical: "/" },
+  // No layout-level canonical: every page sets its own via pageMetadata(),
+  // so the 404 page does not inherit the homepage canonical.
   openGraph: {
     title: "401(k) Retirement Calculator | RetireSmart",
     description: defaultDescription,
@@ -74,16 +75,35 @@ export default function RootLayout({
         className={`${inter.variable} font-sans min-h-full flex flex-col bg-background`}
         suppressHydrationWarning
       >
-        {/* Organization Schema */}
+        {/* Organization + WebSite entity graph. Other schema (tools,
+            articles) references the Organization by its @id. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Organization",
-              name: siteName,
-              url: absoluteUrl("/"),
-              logo: absoluteUrl("/logo.svg"),
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": absoluteUrl("/#organization"),
+                  name: siteName,
+                  url: absoluteUrl("/"),
+                  logo: {
+                    "@type": "ImageObject",
+                    url: absoluteUrl("/logo.svg"),
+                  },
+                  description:
+                    "RetireSmart publishes free 401(k) calculators and plain-English guides using current IRS limits. Educational estimates only — not financial advice.",
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": absoluteUrl("/#website"),
+                  name: siteName,
+                  url: absoluteUrl("/"),
+                  publisher: { "@id": absoluteUrl("/#organization") },
+                  inLanguage: "en-US",
+                },
+              ],
             }),
           }}
         />

@@ -1,0 +1,21 @@
+# RetireSmart
+
+RetireSmart is a free educational website with 401(k) calculators and plain-English guides, using current IRS contribution limits (2026 limits applied in the tools; announced 2027 limits explained). Calculations run in the visitor's browser with no sign-up. RetireSmart is not a financial advisor and its projections are estimates based on user-entered assumptions, not financial advice or a prediction of investment returns.
+
+## Calculators
+
+- [401(k) Calculator](https://401k-retirement-savings-calculator.vercel.app/): Project a 401(k) balance at retirement with employer match, Roth vs. Traditional after-tax comparison, and inflation-adjusted monthly income.
+- [401(k) Growth Calculator with Employer Match](https://401k-retirement-savings-calculator.vercel.app/calculator): The same projection with detailed guidance on match inputs, expected return, and assumptions.
+- [401(k) Withdrawal Calculator](https://401k-retirement-savings-calculator.vercel.app/401k-withdrawal-calculator): Estimate what a withdrawal leaves after income tax and any 10% early-withdrawal penalty, versus the 20% mandatory withholding.
+- [RMD Calculator](https://401k-retirement-savings-calculator.vercel.app/rmd-calculator): Calculate a required minimum distribution from age and prior year-end balance using the IRS Uniform Lifetime Table.
+
+## Guides
+
+- [401(k) Contribution Limits 2026–2027](https://401k-retirement-savings-calculator.vercel.app/blog/401k-contribution-limits): Employee limits, catch-up contributions, and per-paycheck amounts for 2026 and 2027.
+- [Average 401(k) Balance by Age](https://401k-retirement-savings-calculator.vercel.app/blog/average-401k-balance-by-age): Attributed average/median balances and salary-multiple savings benchmarks.
+- [All 401(k) Guides](https://401k-retirement-savings-calculator.vercel.app/blog): Employer match, Roth vs. Traditional, vesting schedules, and the 4% withdrawal rule.
+
+## About
+
+- [About & Methodology](https://401k-retirement-savings-calculator.vercel.app/about): How the calculator works, its assumptions, and what it does not model.
+- [Financial Disclaimer](https://401k-retirement-savings-calculator.vercel.app/disclaimer): Educational estimates only; not financial advice.

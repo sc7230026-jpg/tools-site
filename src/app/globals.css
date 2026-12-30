@@ -21,6 +21,11 @@
   * {
     @apply border-border outline-none;
   }
+  /* Visible keyboard focus (the reset above removes outlines). */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 2px;
+  }
   html {
     @apply scroll-smooth;
   }

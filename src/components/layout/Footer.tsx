@@ -22,11 +22,26 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-6">Navigation</h4>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-6">Navigation</p>
             <ul className="space-y-4">
               <li>
                 <Link href="/calculator" className="text-sm font-bold text-primary hover:text-accent transition-colors">
                   401(k) Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/401k-withdrawal-calculator" className="text-sm font-bold text-primary hover:text-accent transition-colors">
+                  401(k) Withdrawal Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/rmd-calculator" className="text-sm font-bold text-primary hover:text-accent transition-colors">
+                  RMD Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog/401k-contribution-limits" className="text-sm font-bold text-primary hover:text-accent transition-colors">
+                  2026–2027 Contribution Limits
                 </Link>
               </li>
               <li>
@@ -48,7 +63,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-6">Legal</h4>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-6">Legal</p>
             <ul className="space-y-4">
               <li>
                 <Link href="/privacy" className="text-sm font-bold text-primary hover:text-accent transition-colors">

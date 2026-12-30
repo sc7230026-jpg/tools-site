@@ -12,7 +12,7 @@
  *   salary cap on contributions) each year.
  * - Chart/table points are the account balance BEFORE withdrawal tax.
  *   The after-tax figure applies the retirement tax rate to the whole
- *   Traditional balance; Roth withdrawals are modelled as tax-free.
+ *   Traditional balance; Roth withdrawals are modeled as tax-free.
  */
 
 export const IRS_2026 = {

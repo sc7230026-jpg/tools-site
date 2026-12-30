@@ -2,7 +2,7 @@ import React from "react";
 
 const faqs = [
   {
-    q: "How much should I put into my 401(k) each month?",
+    q: "How much should I contribute to my 401(k)?",
     a: "Start by contributing at least enough to receive your full employer match — that is money you would otherwise leave behind. From there, Fidelity's guideline is to save 15% of your income including any employer match, so if your employer adds 3%, you would aim to contribute about 12% yourself. If that feels like too much right now, even starting at 3%–5% and increasing by 1% each year will make a meaningful difference over time.",
   },
   {
@@ -14,7 +14,7 @@ const faqs = [
     a: "No. The $24,500 limit for 2026 applies only to your own elective deferrals. Employer matching contributions count toward the separate overall annual additions limit of $72,000 (or 100% of your compensation, if less), which covers your contributions plus your employer's, excluding catch-up contributions. For 2027 that overall limit rises to $75,000.",
   },
   {
-    q: "Should I choose Roth or Traditional 401(k) contributions?",
+    q: "Roth vs. Traditional 401(k): which is better?",
     a: "It mainly depends on your tax rate now versus in retirement. Traditional contributions lower your taxable income today and are taxed on withdrawal, which tends to suit people who expect a lower rate later. Roth contributions are made after tax today and qualified withdrawals — generally after the 5-year rule is met and you reach 59½ — are tax-free, which tends to suit people who expect a higher rate later, or who want tax-free income and no required minimum distributions in retirement. Many people split contributions between the two. This calculator lets you compare both using the retirement tax rate you enter.",
   },
   {
@@ -23,10 +23,10 @@ const faqs = [
   },
   {
     q: "How accurate is this 401(k) calculator, and what does it assume?",
-    a: "It is an illustration, not a prediction. It assumes the same investment return every year (a deterministic projection, not a Monte Carlo simulation), contributions made at year-end, a fixed dollar contribution that does not rise with your salary, the 2026 IRS limits held constant, a fully vested employer match, and one flat tax rate applied to a Traditional balance in retirement. In Roth mode the whole balance, including the match, is modelled as tax-free, although employer match money is usually pre-tax unless your plan allows Roth employer contributions. Fees are not modelled separately — lower your return input by your funds' fee percentage to allow for them — and Social Security and state tax are not included.",
+    a: "It is an illustration, not a prediction. It assumes the same investment return every year (a deterministic projection, not a Monte Carlo simulation), contributions made at year-end, a fixed dollar contribution that does not rise with your salary, the 2026 IRS limits held constant, a fully vested employer match, and one flat tax rate applied to a Traditional balance in retirement. In Roth mode the whole balance, including the match, is modeled as tax-free, although employer match money is usually pre-tax unless your plan allows Roth employer contributions. Fees are not modeled separately — lower your return input by your funds' fee percentage to allow for them — and Social Security and state tax are not included.",
   },
   {
-    q: "What rate of return should I assume?",
+    q: "What is a good rate of return for a 401(k)?",
     a: "There is no correct number, only an assumption to test. Many long-horizon illustrations for a stock-heavy portfolio use 5–8% a year before inflation, with lower figures for portfolios holding more bonds or for shorter horizons. Whatever you enter is an assumption, not a promise — real returns swing widely from year to year. A sensible approach is to run the calculator at a few returns, including a pessimistic one, and check whether your plan still works.",
   },
   {
@@ -34,15 +34,15 @@ const faqs = [
     a: "The 4% rule is a historical guideline, not a guarantee. It comes from William Bengen's 1994 research and the 1998 Trinity study, which found that withdrawing 4% of a balanced portfolio in the first year of retirement, then adjusting that dollar amount for inflation, would have lasted 30 years in most historical periods. For example, 4% of a $1,000,000 portfolio is $40,000 in year one. Forward-looking research can point lower — Morningstar's 2025 base case suggested a 3.9% starting rate — and your safe rate depends on your investments, retirement length, and flexibility to spend less after poor markets.",
   },
   {
-    q: "When can I withdraw from my 401(k) without penalty?",
+    q: "At what age can I withdraw from my 401(k) without penalty?",
     a: "Generally from age 59½. Earlier withdrawals are typically subject to a 10% early-withdrawal penalty plus ordinary income tax on the taxable amount. Exceptions exist but are narrow: for example, separation from service in or after the year you turn 55 (the Rule of 55, which applies only to that employer's plan, not to IRAs or old plans), disability, or a series of substantially equal periodic payments. A hardship withdrawal is not an exception — it may let you take money out while still employed if your plan allows it, but the 10% penalty still applies if you are under 59½ and no other exception covers you.",
   },
   {
-    q: "Can I borrow from my 401(k)?",
+    q: "How much can I borrow from my 401(k)?",
     a: "Only if your plan allows loans. Plans that do generally cap a loan at the lesser of $50,000 or 50% of your vested balance, with repayment usually required within 5 years. While the loan is outstanding that money is not invested in the market, and if you leave your job the repayment window can shorten sharply; an unpaid balance can be treated as a taxable distribution, with a possible 10% penalty if you are under 59½. For most people it is a last resort rather than a first option.",
   },
   {
-    q: "When do required minimum distributions (RMDs) start?",
+    q: "At what age do required minimum distributions (RMDs) start?",
     a: "For Traditional 401(k) money, RMDs generally begin at age 73 if you were born from 1951 to 1959, or age 75 if you were born in 1960 or later. Roth 401(k) balances have no lifetime RMDs. Missing an RMD carries a penalty of 25% of the amount that should have been withdrawn, reduced to 10% if you correct the mistake promptly. If you are still working, your current employer's plan may let you delay RMDs from that plan until you retire, depending on the plan and your ownership stake.",
   },
   {
@@ -63,7 +63,7 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="py-16 border-t border-slate-100"
+      className="py-16 border-t border-slate-100 scroll-mt-24"
       aria-labelledby="faq-heading"
     >
       {/* FAQ Schema */}

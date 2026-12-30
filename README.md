@@ -43,3 +43,18 @@ Set these before deploying (see `src/lib/site.ts`):
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Real production domain, e.g. `https://www.yourdomain.com`. Used for canonical URLs, Open Graph, schema, sitemap, and robots. Falls back to `http://localhost:3000` until set. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Inbox for the contact form (opens the visitor's email app via `mailto:`). Until set, the form honestly tells visitors email contact isn't configured yet. |
+
+## IndexNow (Bing/Copilot freshness)
+
+Key file: `public/b28ccd1f83d886f653b45129d17e377c.txt` (served at
+`https://401k-retirement-savings-calculator.vercel.app/b28ccd1f83d886f653b45129d17e377c.txt`).
+After publishing new/changed pages, ping IndexNow (owner/publish step —
+do not ping before the key file is live):
+
+- Single URL (GET):
+  `https://api.indexnow.org/indexnow?url=https://401k-retirement-savings-calculator.vercel.app/PAGE&key=b28ccd1f83d886f653b45129d17e377c`
+- Multiple URLs (POST JSON to `https://api.indexnow.org/indexnow`):
+  `{"host":"401k-retirement-savings-calculator.vercel.app","key":"b28ccd1f83d886f653b45129d17e377c","keyLocation":"https://401k-retirement-savings-calculator.vercel.app/b28ccd1f83d886f653b45129d17e377c.txt","urlList":["https://401k-retirement-savings-calculator.vercel.app/","https://401k-retirement-savings-calculator.vercel.app/calculator"]}`
+
+Google, ChatGPT, and Perplexity do not participate in IndexNow; this is
+the Bing/Copilot freshness path only.

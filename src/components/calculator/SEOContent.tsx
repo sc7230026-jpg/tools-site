@@ -119,7 +119,7 @@ export function SEOContent() {
           illustrations for a stock-heavy portfolio use something in the 5–8% per
           year range before inflation. Treat that as an assumption to test, not a
           promise: actual returns vary year to year, a portfolio with more bonds
-          would normally be modelled lower, and fees come out of whatever return
+          would normally be modeled lower, and fees come out of whatever return
           you enter (see the methodology notes below). Try a lower return as well
           and see how much the answer moves — that sensitivity is the honest part
           of any projection.
@@ -229,6 +229,51 @@ export function SEOContent() {
             </div>
           ))}
         </div>
+        {/* 2026 vs 2027 limits — real table for comparison/citation */}
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden my-8">
+          <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/60">
+            <h3 className="font-black text-primary text-base">
+              401(k) Contribution Limits: 2026 vs. 2027
+            </h3>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-100">
+                  <th className="px-6 py-3 font-bold text-muted-foreground w-1/3">Limit</th>
+                  <th className="px-6 py-3 font-bold text-primary w-1/3">2026</th>
+                  <th className="px-6 py-3 font-bold text-accent w-1/3">2027</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {[
+                  ["Employee contribution limit (under 50)", "$24,500", "$25,500"],
+                  ["Catch-up contribution (age 50+)", "$8,000", "$8,500"],
+                  ["Total limit at age 50+", "$32,500", "$34,000"],
+                  ["Higher catch-up (ages 60–63)", "$11,250", "$11,750"],
+                  ["Total limit at ages 60–63", "$35,750", "$37,250"],
+                  ["Annual additions limit (employee + employer, excl. catch-up)", "$72,000", "$75,000"],
+                  ["Compensation cap for plan purposes", "$360,000", "$375,000"],
+                  ["Roth catch-up wage threshold (prior-year FICA wages)", "$150,000", "$155,000"],
+                ].map(([limit, y2026, y2027]) => (
+                  <tr key={limit} className="hover:bg-slate-50/50 transition-colors">
+                    <td className="px-6 py-4 font-bold text-primary text-sm">{limit}</td>
+                    <td className="px-6 py-4 text-muted-foreground text-sm">{y2026}</td>
+                    <td className="px-6 py-4 text-muted-foreground text-sm">{y2027}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+          Source: IRS Notice 2025-67 (2026 limits) and the IRS announcement of the 2027 limits.
+          Full detail, including per-paycheck amounts, is in our{" "}
+          <Link href="/blog/401k-contribution-limits" className="font-bold text-accent hover:underline">
+            401(k) contribution limits guide
+          </Link>
+          .
+        </p>
         <p className="text-base text-muted-foreground leading-relaxed mt-6 mb-4">
           In detail for <strong className="text-primary">2026</strong>: the employee deferral
           limit is $24,500; the catch-up at 50+ is $8,000 (a $32,500 total); the
@@ -361,7 +406,7 @@ export function SEOContent() {
           what the tool does. It applies the{" "}
           <strong className="text-primary">2026 IRS limits</strong> to every projected year and
           holds them constant — future limit increases, including the announced
-          2027 limits, are not modelled. Contributions are treated as if made at{" "}
+          2027 limits, are not modeled. Contributions are treated as if made at{" "}
           <strong className="text-primary">year-end</strong>, so each year&apos;s contribution starts
           earning the assumed return the following year. Your monthly contribution
           is a <strong className="text-primary">fixed dollar amount</strong>: it does not rise with
@@ -375,7 +420,7 @@ export function SEOContent() {
           to the entire balance; real withdrawals are taxed year by year through
           the brackets, which can produce a different effective rate. In Roth
           mode the whole balance, <strong className="text-primary">including the employer
-          match</strong>, is modelled as tax-free. That is a simplification worth
+          match</strong>, is modeled as tax-free. That is a simplification worth
           knowing: employer matching contributions are usually pre-tax unless your
           plan specifically allows Roth employer contributions, so a real Roth
           balance with a pre-tax match would owe some tax in retirement that this
@@ -383,13 +428,13 @@ export function SEOContent() {
           <strong className="text-primary">fully vested</strong> from day one.
         </p>
         <p className="text-base text-muted-foreground leading-relaxed">
-          Fund fees are <strong className="text-primary">not modelled separately</strong> — to
+          Fund fees are <strong className="text-primary">not modeled separately</strong> — to
           account for them, lower your expected return input by roughly your
           funds&apos; annual fee percentage. The projection includes{" "}
           <strong className="text-primary">no Social Security benefit and no state tax</strong>,
           and it is <strong className="text-primary">deterministic, not a Monte Carlo
           simulation</strong>: it assumes the same return every year rather than
-          modelling thousands of possible market paths. Real outcomes will differ,
+          modeling thousands of possible market paths. Real outcomes will differ,
           sometimes by a lot, especially if poor returns arrive just before or
           after you retire. Use the result to compare choices — contribute more,
           retire later, capture the match — rather than as a prediction.
