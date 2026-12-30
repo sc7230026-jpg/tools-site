@@ -1,10 +1,13 @@
 import { Metadata } from "next";
 import { AlertTriangle } from "lucide-react";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Financial Disclaimer | RetireSmart",
-  description: "Important financial disclosure and disclaimer information regarding our calculators and content.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Financial Disclaimer",
+  description:
+    "RetireSmart calculators and guides are educational estimates, not financial advice. We are not financial advisors.",
+  path: "/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (

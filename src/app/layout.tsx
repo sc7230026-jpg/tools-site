@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { absoluteUrl, siteName, siteUrl } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,37 +18,37 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+const defaultDescription =
+  "Free 401(k) calculator: estimate growth, employer match, Roth vs Traditional after-tax outcomes, and monthly retirement income using 2026 IRS limits.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "401(k) Retirement Calculator | RetireSmart",
-    template: "%s | RetireSmart"
+    template: "%s | RetireSmart",
   },
-  description: "Plan your retirement with the web's fastest 401(k) calculator. Estimate growth, compare Roth vs Traditional, and project your future savings with enterprise-grade accuracy.",
-  keywords: ["401k calculator", "retirement planning", "savings calculator", "Roth IRA vs 401k", "financial freedom", "compound interest"],
-  authors: [{ name: "RetireSmart Engineering" }],
-  creator: "RetireSmart",
-  publisher: "RetireSmart",
+  description: defaultDescription,
+  authors: [{ name: "RetireSmart Team" }],
+  creator: siteName,
+  publisher: siteName,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://retiresmart.example.com"),
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     title: "401(k) Retirement Calculator | RetireSmart",
-    description: "The most precise 401(k) planning tool for 2026. Free, fast, and secure.",
-    url: "https://retiresmart.example.com",
-    siteName: "RetireSmart",
+    description: defaultDescription,
+    url: absoluteUrl("/"),
+    siteName,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "401(k) Retirement Calculator | RetireSmart",
-    description: "Plan your retirement with precision in seconds.",
+    description: defaultDescription,
   },
   robots: {
     index: true,
@@ -55,9 +56,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
@@ -69,7 +70,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased scroll-smooth">
-      <head>
+      <body
+        className={`${inter.variable} font-sans min-h-full flex flex-col bg-background`}
+        suppressHydrationWarning
+      >
         {/* Organization Schema */}
         <script
           type="application/ld+json"
@@ -77,18 +81,12 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "RetireSmart",
-              "url": "https://retiresmart.example.com",
-              "logo": "https://retiresmart.example.com/logo.png",
-              "sameAs": [
-                "https://twitter.com/retiresmart",
-                "https://linkedin.com/company/retiresmart"
-              ]
-            })
+              name: siteName,
+              url: absoluteUrl("/"),
+              logo: absoluteUrl("/logo.svg"),
+            }),
           }}
         />
-      </head>
-      <body className={`${inter.variable} font-sans min-h-full flex flex-col bg-background`} suppressHydrationWarning>
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />

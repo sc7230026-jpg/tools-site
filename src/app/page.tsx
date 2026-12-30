@@ -14,21 +14,24 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
+import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Free 401(k) Retirement Calculator 2026 | RetireSmart",
+  ...pageMetadata({
+    title: "Free 401(k) Retirement Calculator 2026",
   description:
-    "Use our free 401(k) retirement calculator to instantly estimate your savings growth, employer match, and monthly retirement income. Compare Roth vs Traditional — updated for 2026 IRS limits.",
-  keywords:
-    "401k calculator, retirement savings calculator, roth vs traditional 401k, employer match calculator, retirement planning tool, free retirement calculator 2026",
-  alternates: { canonical: "/" },
+    "Use our free 401(k) retirement calculator to estimate your savings growth, employer match, and monthly retirement income. Compare Roth vs Traditional after tax, with 2026 IRS limits applied.",
+    path: "/",
+  }),
+  // Same-segment title: the layout template does not apply here.
+  title: { absolute: "Free 401(k) Retirement Calculator 2026 | RetireSmart" },
 };
 
 const trustBadges = [
-  { icon: BadgeCheck, label: "IRS 2026 Limits Verified", color: "text-finance-blue" },
-  { icon: ShieldCheck, label: "SEC Compliant Formulas",  color: "text-finance-blue" },
-  { icon: Lock,        label: "Private & Secure",        color: "text-finance-blue" },
-  { icon: Clock,       label: "Updated May 2026",        color: "text-accent"       },
+  { icon: BadgeCheck, label: "2026 IRS limit: $24,500", color: "text-finance-blue" },
+  { icon: Lock,        label: "Runs in your browser — no data sent", color: "text-finance-blue" },
+  { icon: ShieldCheck, label: "Free, no sign-up",        color: "text-finance-blue" },
+  { icon: Clock,       label: "Roth vs Traditional, after tax",        color: "text-accent"       },
 ];
 
 const howItWorks = [
@@ -51,7 +54,7 @@ const howItWorks = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
 
       {/* ── Schema Markup ───────────────────────────────── */}
       <script
@@ -65,12 +68,8 @@ export default function Home() {
             applicationCategory: "FinanceApplication",
             description:
               "Free 401(k) retirement savings calculator with Roth vs Traditional comparison, employer match, and inflation adjustments.",
+            url: absoluteUrl("/calculator"),
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "4.9",
-              reviewCount: "1250",
-            },
           }),
         }}
       />
@@ -83,8 +82,8 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://retiresmart.example.com" },
-              { "@type": "ListItem", position: 2, name: "401(k) Calculator", item: "https://retiresmart.example.com/" },
+              { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: "401(k) Calculator", item: absoluteUrl("/calculator") },
             ],
           }),
         }}
@@ -132,7 +131,7 @@ export default function Home() {
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl font-medium">
-              Find out exactly how much your 401(k) could be worth at retirement.
+              Estimate how much your 401(k) could be worth at retirement.
               Adjust contributions, employer match, and tax strategy — and see
               your results update instantly.
             </p>
@@ -195,23 +194,16 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-8">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=100"
-                  alt="Portrait of Marcus Vance, Certified Financial Planner"
-                  width={56}
-                  height={56}
-                  className="w-full h-full object-cover"
-                />
+              <div className="w-14 h-14 rounded-full bg-accent overflow-hidden flex-shrink-0 flex items-center justify-center text-white font-black">
+                RS
               </div>
               <div>
                 <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                  Reviewed by a Certified Financial Planner
+                  How this calculator works
                 </p>
-                <p className="font-bold text-primary">Marcus Vance, CFP®</p>
+                <p className="font-bold text-primary">RetireSmart Team</p>
                 <p className="text-xs text-muted-foreground">
-                  20+ years in retirement & tax planning
+                  2026 IRS limits, employer match and withdrawal tax, modelled in your browser
                 </p>
               </div>
             </div>
@@ -222,11 +214,11 @@ export default function Home() {
               </div>
               <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-xl border border-slate-100 shadow-sm text-xs font-bold text-primary/60">
                 <ShieldCheck className="h-4 w-4 text-finance-blue" aria-hidden="true" />
-                100% Free Forever
+                Free, no sign-up
               </div>
               <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-xl border border-slate-100 shadow-sm text-xs font-bold text-primary/60">
                 <TrendingUp className="h-4 w-4 text-accent" aria-hidden="true" />
-                2026 IRS Data
+                2026 IRS Limits
               </div>
             </div>
           </div>
@@ -241,52 +233,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── FOOTER DISCLAIMER ───────────────────────────── */}
-      <footer className="py-12 bg-slate-50 border-t border-slate-100">
+      {/* ── DISCLAIMER ──────────────────────────────────── */}
+      <section className="py-12 bg-slate-50 border-t border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-
-            {/* Brand */}
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-accent flex items-center justify-center text-white flex-shrink-0">
-                <TrendingUp className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <span className="text-lg font-black tracking-tight text-primary">RetireSmart</span>
-                <p className="text-[11px] text-muted-foreground">
-                  Free retirement planning tools
-                </p>
-              </div>
-            </div>
-
-            {/* Legal Links */}
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-wrap gap-6 text-xs font-bold text-muted-foreground/60 uppercase tracking-widest"
-            >
-              <Link href="/privacy"    className="hover:text-accent transition-colors">Privacy Policy</Link>
-              <Link href="/disclaimer" className="hover:text-accent transition-colors">Disclaimer</Link>
-              <Link href="/contact"    className="hover:text-accent transition-colors">Contact</Link>
-              <Link href="/about"      className="hover:text-accent transition-colors">About</Link>
-            </nav>
-          </div>
-
-          {/* Disclaimer */}
-          <p className="mt-8 pt-6 border-t border-slate-100 text-[11px] text-muted-foreground/60 leading-relaxed max-w-3xl">
+          <p className="text-[11px] text-muted-foreground/60 leading-relaxed max-w-3xl">
             <strong className="text-muted-foreground/80">Disclaimer:</strong> This calculator is provided for
-            educational and informational purposes only. Projections are estimates based on mathematical
-            models and historical averages. Past performance does not guarantee future results. Always
-            consult a licensed financial professional before making investment decisions.
+            educational and informational purposes only. Projections are estimates based on the
+            assumptions you enter. Past performance does not guarantee future results. We are not
+            financial advisors — always consult a licensed financial professional before making
+            investment decisions.
           </p>
-
-          <div className="mt-6 flex items-center justify-between text-[10px] font-black text-muted-foreground/40 uppercase tracking-[0.2em]">
-            <span>© 2026 RetireSmart. All rights reserved.</span>
-          </div>
         </div>
-      </footer>
+      </section>
 
       {/* Sticky Mobile CTA */}
       <MobileCTA />
-    </main>
+    </div>
   );
 }

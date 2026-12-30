@@ -1,131 +1,55 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
-import { 
-  TrendingUp, 
-  Clock, 
-  User, 
-  Calendar, 
-  ChevronRight, 
-  ArrowRight, 
-  BookOpen, 
-  Award, 
-  ShieldCheck, 
-  Search 
+import {
+  TrendingUp,
+  Clock,
+  ChevronRight,
+  ArrowRight,
+  BookOpen,
+  Award,
+  ShieldCheck,
 } from "lucide-react";
+import { articles } from "@/lib/blog";
+import { absoluteUrl, pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Retirement Insights & 401(k) Guides (2026) | RetireSmart",
-  description: "Expert-written, CFP-reviewed strategies to optimize your 401(k), compare Roth vs Traditional tax benefits, and compound wealth safely. Verified for 2026 limits.",
-  keywords: "401k tips, retirement guides, roth vs traditional tax bracket, employer match advice, compound interest retirement",
-  alternates: { canonical: "/blog" },
-};
-
-interface Article {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  category: string;
-  author: {
-    name: string;
-    role: string;
-    avatar: string;
-  };
-  date: string;
-  readTime: string;
-}
-
-const articles: Article[] = [
-  {
-    id: "1",
-    title: "How to Maximize Your 401(k) Match: The Complete 2026 Guide",
-    slug: "maximize-401k-match",
-    excerpt: "Discover the step-by-step framework to secure every single dollar of your employer's match, understand vesting schedules, and optimize tax efficiency under new 2026 rules.",
-    category: "Employer Match",
-    author: {
-      name: "Marcus Vance, CFP®",
-      role: "Certified Financial Planner",
-      avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=100",
-    },
-    date: "May 12, 2026",
-    readTime: "6 min read",
-  },
-  {
-    id: "2",
-    title: "Traditional vs. Roth 401(k): Which Tax Bracket Benefits Most?",
-    slug: "traditional-vs-roth-tax-bracket",
-    excerpt: "An analytical breakdown of tax advantages in 2026. Learn how your current income tax bracket compares to your future projected bracket to make the optimal financial choice.",
-    category: "Tax Strategies",
-    author: {
-      name: "Sarah Jenkins, CPA",
-      role: "Senior Tax Consultant",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100",
-    },
-    date: "April 28, 2026",
-    readTime: "8 min read",
-  },
-  {
-    id: "3",
-    title: "Is the Safe 4% Withdrawal Rule Still Reliable in 2026?",
-    slug: "safe-withdrawal-4-percent-rule",
-    excerpt: "With fluctuating inflation levels, we analyze the historical validity of the 4% rule, dynamic withdrawal strategies, and how to safeguard your retirement portfolio against market downturns.",
-    category: "Retirement Income",
-    author: {
-      name: "Marcus Vance, CFP®",
-      role: "Certified Financial Planner",
-      avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=100",
-    },
-    date: "April 15, 2026",
-    readTime: "5 min read",
-  },
-  {
-    id: "4",
-    title: "Vesting Schedules Explained: Don't Lose Your Employer Match",
-    slug: "vesting-schedules-explained",
-    excerpt: "Graded vs. Cliff vesting can dramatically affect your retirement portfolio if you change jobs. Know your rights and make strategic career transitions without leaving money on the table.",
-    category: "Employer Match",
-    author: {
-      name: "Sarah Jenkins, CPA",
-      role: "Senior Tax Consultant",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100",
-    },
-    date: "March 20, 2026",
-    readTime: "4 min read",
-  },
-];
+export const metadata: Metadata = pageMetadata({
+  title: "Retirement Insights & 401(k) Guides (2026)",
+  description:
+    "Plain-English 401(k) guides: employer match, Roth vs Traditional tax brackets, the 4% withdrawal rule, and vesting schedules — using 2026 IRS limits.",
+  path: "/blog",
+});
 
 export default function BlogHubPage() {
   const featuredArticle = articles[0];
   const regularArticles = articles.slice(1);
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* ─── Schema Markup (Blog & EEAT) ────────────────── */}
+    <div className="min-h-screen bg-background">
+      {/* ─── Schema Markup ─────────────────────────────── */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Blog",
-            "name": "RetireSmart Insights",
-            "description": "Expert retirement planning resources and 401(k) tax strategy analysis guides.",
-            "publisher": {
+            name: "RetireSmart Insights",
+            description:
+              "Retirement planning resources and 401(k) tax strategy guides.",
+            url: absoluteUrl("/blog"),
+            publisher: {
               "@type": "Organization",
-              "name": "RetireSmart",
-              "logo": "https://retiresmart.example.com/logo.png"
+              name: "RetireSmart",
+              logo: absoluteUrl("/logo.svg"),
             },
-            "blogPost": articles.map(art => ({
+            blogPost: articles.map((art) => ({
               "@type": "BlogPosting",
-              "headline": art.title,
-              "description": art.excerpt,
-              "datePublished": new Date(art.date).toISOString().split('T')[0],
-              "author": {
-                "@type": "Person",
-                "name": art.author.name
-              }
-            }))
-          })
+              headline: art.title,
+              description: art.excerpt,
+              url: absoluteUrl(`/blog/${art.slug}`),
+              author: { "@type": "Organization", name: "RetireSmart Team" },
+            })),
+          }),
         }}
       />
 
@@ -144,13 +68,13 @@ export default function BlogHubPage() {
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-primary text-[10px] font-black uppercase tracking-wider shadow-sm">
               <BookOpen className="h-3.5 w-3.5 text-accent" />
-              Verified Financial Advice
+              401(k) Guides
             </div>
             <h1 className="text-4xl sm:text-5xl font-black text-primary leading-tight tracking-tight">
               Retirement Insights & <span className="text-accent">401(k) Strategy</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              Honest, actionable, and mathematically sound guides to help you maximize tax deductions, optimize employer plans, and build retirement security.
+              Plain-English guides to employer match, Roth vs Traditional taxes, withdrawal rules, and vesting — written around the 2026 IRS limits our calculator applies.
             </p>
           </div>
         </div>
@@ -159,7 +83,7 @@ export default function BlogHubPage() {
       {/* ─── FEATURED ARTICLE ────────────────────────────── */}
       <section className="py-16" aria-labelledby="featured-heading">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <h2 id="featured-heading" className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-8">Featured Masterclass</h2>
+          <h2 id="featured-heading" className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-8">Featured Guide</h2>
           
           <div className="bg-white rounded-3xl border border-slate-200 shadow-soft overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-slate-300 transition-all">
             {/* Visual Cover Mockup */}
@@ -180,8 +104,8 @@ export default function BlogHubPage() {
 
               <div className="flex items-center gap-4 text-xs font-bold text-muted-foreground relative z-10">
                 <div className="flex items-center gap-1">
-                  <Calendar className="h-3.5 w-3.5" />
-                  {featuredArticle.date}
+                  <BookOpen className="h-3.5 w-3.5" />
+                  RetireSmart Team
                 </div>
                 <span>·</span>
                 <div className="flex items-center gap-1">
@@ -207,19 +131,13 @@ export default function BlogHubPage() {
               {/* Author Bio Row */}
               <div className="pt-6 border-t border-slate-100 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
-                    <img 
-                      src={featuredArticle.author.avatar} 
-                      alt={featuredArticle.author.name} 
-                      width={44}
-                      height={44}
-                      className="w-full h-full object-cover" 
-                    />
+                  <div className="w-11 h-11 rounded-full bg-accent overflow-hidden flex-shrink-0 flex items-center justify-center text-white text-xs font-black">
+                    RS
                   </div>
                   <div>
-                    <p className="text-xs font-black text-primary">{featuredArticle.author.name}</p>
+                    <p className="text-xs font-black text-primary">RetireSmart Team</p>
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
-                      {featuredArticle.author.role}
+                      Educational guides
                     </p>
                   </div>
                 </div>
@@ -239,12 +157,12 @@ export default function BlogHubPage() {
       {/* ─── LATEST ARTICLES GRID ────────────────────────── */}
       <section className="py-16 bg-slate-50/50 border-t border-slate-100" aria-labelledby="latest-heading">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <h2 id="latest-heading" className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-8">Latest Strategic Guides</h2>
+          <h2 id="latest-heading" className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-8">Latest Guides</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {regularArticles.map((art) => (
               <article 
-                key={art.id} 
+                key={art.slug} 
                 className="bg-white rounded-3xl border border-slate-200 shadow-soft overflow-hidden hover:shadow-premium hover:border-slate-300 transition-all flex flex-col justify-between"
               >
                 <div className="p-8 space-y-6">
@@ -266,17 +184,11 @@ export default function BlogHubPage() {
 
                 <div className="p-8 pt-0 border-t border-slate-50 flex items-center justify-between gap-4 mt-auto">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
-                      <img 
-                        src={art.author.avatar} 
-                        alt={art.author.name} 
-                        width={32}
-                        height={32}
-                        className="w-full h-full object-cover" 
-                      />
+                    <div className="w-8 h-8 rounded-full bg-accent overflow-hidden flex-shrink-0 flex items-center justify-center text-white text-[10px] font-black">
+                      RS
                     </div>
                     <div>
-                      <p className="text-[10px] font-black text-primary">{art.author.name}</p>
+                      <p className="text-[10px] font-black text-primary">RetireSmart Team</p>
                       <p className="text-[9px] font-bold text-muted-foreground">{art.readTime}</p>
                     </div>
                   </div>
@@ -304,25 +216,28 @@ export default function BlogHubPage() {
           
           <div className="space-y-4">
             <h2 id="eeat-heading" className="text-2xl font-black text-primary tracking-tight">
-              Our Editorial & Accuracy Standards
+              How We Write These Guides
             </h2>
             <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto text-base">
-              RetireSmart's articles undergo strict review by Certified Financial Planners (CFP®) and experienced tax professionals. We do not use robotic auto-generated text or publish unverified claims. Every percentage, formula, and advice block complies with current 2026 Internal Revenue Service guidelines.
+              These guides are educational, not personal financial advice. We base the
+              contribution limits and tax figures on the published 2026 IRS numbers, show
+              our assumptions, and link each guide back to the calculator so you can test
+              the numbers against your own situation. We are not financial advisors.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-8 text-xs font-bold text-primary/70">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-finance-blue" />
-              <span>100% Peer-Reviewed</span>
+              <span>2026 IRS figures</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-finance-blue" />
-              <span>IRS 2026 Limit Compliant</span>
+              <span>Assumptions shown</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-finance-blue" />
-              <span>Independent & Objective</span>
+              <span>Educational, not advice</span>
             </div>
           </div>
         </div>
@@ -341,12 +256,12 @@ export default function BlogHubPage() {
                 Simulate Your Retirement Plan Instantly
               </h2>
               <p className="text-white/60 text-sm leading-relaxed">
-                Plug in your numbers into our high-performance 401(k) engine to calculate compound interest and plan strategies.
+                Plug in your numbers to model compound growth, employer match, and Roth vs Traditional after-tax outcomes.
               </p>
             </div>
             
             <Link 
-              href="/"
+              href="/calculator"
               className="flex-shrink-0 px-8 py-4 bg-accent hover:bg-accent-dark text-white font-bold rounded-xl shadow-lg shadow-accent/20 transition-all flex items-center justify-center gap-2 relative z-10 active:scale-95"
             >
               Start Free Calculation <ArrowRight className="h-4.5 w-4.5" />
@@ -354,6 +269,6 @@ export default function BlogHubPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

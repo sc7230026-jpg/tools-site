@@ -17,7 +17,7 @@ export function Footer() {
               <span className="text-xl font-black tracking-tighter text-primary">RetireSmart</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Premium financial tools for the modern professional. Built for accuracy, speed, and privacy.
+              Free 401(k) calculator and guides. Educational estimates using 2026 IRS limits — not financial advice.
             </p>
           </div>
 
@@ -25,7 +25,7 @@ export function Footer() {
             <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-6">Navigation</h4>
             <ul className="space-y-4">
               <li>
-                <Link href="/" className="text-sm font-bold text-primary hover:text-accent transition-colors">
+                <Link href="/calculator" className="text-sm font-bold text-primary hover:text-accent transition-colors">
                   401(k) Calculator
                 </Link>
               </li>
@@ -66,14 +66,14 @@ export function Footer() {
 
         <div className="pt-10 border-t border-slate-200/50 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">
-            © {currentYear} RetireSmart Financial Technologies. All rights reserved.
+            © {currentYear} RetireSmart. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2 text-[10px] font-black text-primary/30 uppercase tracking-widest">
-              <ShieldCheck className="h-3.5 w-3.5" /> Secure Platform
+              <ShieldCheck className="h-3.5 w-3.5" /> Runs in your browser
             </div>
             <div className="flex items-center gap-2 text-[10px] font-black text-primary/30 uppercase tracking-widest">
-              <Globe className="h-3.5 w-3.5" /> US Region
+              <Globe className="h-3.5 w-3.5" /> 2026 IRS limits
             </div>
           </div>
         </div>

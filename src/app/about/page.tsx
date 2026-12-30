@@ -1,11 +1,14 @@
 import { Metadata } from "next";
-import { ShieldCheck, Users, Target, Award, Globe, Heart, Zap } from "lucide-react";
+import { ShieldCheck, Globe, Heart, Zap } from "lucide-react";
+import { pageMetadata } from "@/lib/site";
 import { Card, CardContent } from "@/components/ui/card";
 
-export const metadata: Metadata = {
-  title: "About Us | RetireSmart",
-  description: "Learn about our mission to simplify retirement planning and empower individuals to take control of their financial future.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About Us",
+  description:
+    "RetireSmart is a free 401(k) calculator and guide library. Learn how the calculator works, what it assumes, and what it does not do.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -19,11 +22,12 @@ export default function AboutPage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-primary leading-tight">
-              We're rewriting the rules of <span className="text-accent">financial</span> planning.
+              A clearer way to plan your <span className="text-accent">retirement</span>.
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Our mission is to empower every individual with professional-grade retirement analysis 
-              tools that were previously only available to elite investors.
+              A free 401(k) calculator and plain-English guides, so you can see
+              what your contributions, employer match, and tax choices could add
+              up to — before you talk to a professional.
             </p>
           </div>
         </div>
@@ -36,21 +40,23 @@ export default function AboutPage() {
             <div className="lg:col-span-5 space-y-6">
               <h2 className="text-3xl font-bold tracking-tight text-primary">The Vision</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Founded in 2026, RetireSmart was born out of a simple observation: 
-                financial independence shouldn't require a degree in finance. 
+                RetireSmart started from a simple observation: understanding
+                your 401(k) shouldn&apos;t require a degree in finance.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                We've combined decades of actuarial science with world-class product 
-                design to build a platform that is as powerful as it is intuitive.
+                So we built a calculator that applies the published 2026 IRS
+                limits, shows its assumptions, and runs entirely in your
+                browser. We are not financial advisors, and the projections
+                are educational estimates, not personal advice.
               </p>
               <div className="pt-6 grid grid-cols-2 gap-4">
                 <div className="p-6 bg-slate-50 rounded-2xl">
-                  <div className="text-3xl font-bold text-primary mb-1">50k+</div>
-                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Active Users</p>
+                  <div className="text-3xl font-bold text-primary mb-1">$24,500</div>
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">2026 IRS Deferral Limit</p>
                 </div>
                 <div className="p-6 bg-slate-50 rounded-2xl">
-                  <div className="text-3xl font-bold text-primary mb-1">$2.4B</div>
-                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Assets Modeled</p>
+                  <div className="text-3xl font-bold text-primary mb-1">$0</div>
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Cost — No Sign-Up</p>
                 </div>
               </div>
             </div>
@@ -58,10 +64,10 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
-                  { icon: Zap, title: "Speed & Precision", desc: "Our engine processes complex market data in milliseconds for instant clarity." },
-                  { icon: ShieldCheck, title: "Absolute Privacy", desc: "No data is stored on our servers. Your finances remain your private business." },
-                  { icon: Heart, title: "Independent Advice", desc: "We are 100% independent. No hidden agendas, just honest math." },
-                  { icon: Globe, title: "Global Perspective", desc: "Built for the global professional navigating the complex US tax system." }
+                  { icon: Zap, title: "Speed & Precision", desc: "Results update as you type, with IRS limits and withdrawal tax applied." },
+                  { icon: ShieldCheck, title: "Absolute Privacy", desc: "Calculations run in your browser. The numbers you enter are not sent to a server." },
+                  { icon: Heart, title: "Honest Math", desc: "Assumptions are shown next to the results, and limits that cap your inputs are flagged." },
+                  { icon: Globe, title: "US 401(k) Rules", desc: "Built around the US 401(k) system and the published 2026 IRS contribution limits." }
                 ].map((item, i) => (
                   <Card key={i} className="border-border/50 shadow-sm hover:shadow-xl transition-all duration-300 rounded-[1.5rem]">
                     <CardContent className="p-8 space-y-4">
@@ -91,15 +97,15 @@ export default function AboutPage() {
             {[
               { 
                 title: "Transparency First", 
-                desc: "We open-source our core calculation logic so you can verify the math yourself." 
+                desc: "Our calculation logic is public on GitHub, so you can verify the math yourself: github.com/sc7230026-jpg/tools-site" 
               },
               { 
                 title: "Human Design", 
-                desc: "We believe financial tools should feel elegant and simple, not overwhelming." 
+                desc: "Financial tools should feel clear and simple, not overwhelming." 
               },
               { 
                 title: "Impact Driven", 
-                desc: "Every feature we build is designed to move the needle on your retirement readiness." 
+                desc: "Every feature should help you understand your retirement readiness a little better." 
               }
             ].map((principle, i) => (
               <div key={i} className="space-y-4 text-center">

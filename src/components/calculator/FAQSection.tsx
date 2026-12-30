@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "Can I contribute to both a 401(k) and a Roth IRA?",
-    a: "Yes — and this is a smart strategy for many people. You can max out your 401(k) contributions and also contribute to a Roth IRA (up to $7,000/year in 2026, or $8,000 if you're 50+), as long as your income falls within the Roth IRA limits. This gives you both tax-deferred and tax-free retirement income streams.",
+    a: "Yes — and this is a smart strategy for many people. You can max out your 401(k) contributions and also contribute to a Roth IRA (up to $7,500/year in 2026, or $8,600 if you're 50+), as long as your income falls within the Roth IRA limits. This gives you both tax-deferred and tax-free retirement income streams.",
   },
   {
     q: "When can I withdraw from my 401(k) without penalty?",

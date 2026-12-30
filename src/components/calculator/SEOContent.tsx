@@ -22,9 +22,9 @@ export function SEOContent() {
           Named after Section 401(k) of the U.S. Internal Revenue Code,
           established in 1978, it remains one of the most powerful retirement
           savings tools available to American workers. For 2026, the IRS allows
-          employees to contribute up to <strong className="text-primary">$23,500</strong> per
-          year, with a <strong className="text-primary">$7,500 catch-up contribution</strong>{" "}
-          for those aged 50 and older.
+          employees to contribute up to <strong className="text-primary">$24,500</strong> per
+          year, with an <strong className="text-primary">$8,000 catch-up contribution</strong>{" "}
+          for those aged 50 and older (and an $11,250 catch-up at ages 60–63).
         </p>
       </section>
 
@@ -65,8 +65,8 @@ export function SEOContent() {
                   ["Tax on Contributions", "Pre-tax (lower taxable income now)", "After-tax (you pay taxes today)"],
                   ["Tax on Withdrawals",   "Taxed as ordinary income",           "100% tax-free"],
                   ["Best For",             "Expect lower taxes in retirement",   "Expect higher taxes in retirement"],
-                  ["Required Withdrawals", "RMDs begin at age 73",               "No RMDs during owner's lifetime"],
-                  ["2026 Contribution Limit","$23,500 ($31,000 age 50+)",        "$23,500 ($31,000 age 50+)"],
+                  ["Required Withdrawals", "RMDs begin at age 73 (75 if born in 1960 or later)", "No RMDs during the owner's lifetime"],
+                  ["2026 Contribution Limit","$24,500 ($32,500 age 50+)",        "$24,500 ($32,500 age 50+)"],
                 ].map(([feature, traditional, roth]) => (
                   <tr key={feature} className="hover:bg-slate-50/50 transition-colors">
                     <td className="px-6 py-4 font-bold text-primary text-sm">{feature}</td>
@@ -97,9 +97,9 @@ export function SEOContent() {
         </p>
         <blockquote className="border-l-4 border-accent bg-emerald-50 px-6 py-5 rounded-r-xl">
           <p className="text-base font-semibold text-primary leading-relaxed italic">
-            "Always contribute at least enough to capture your full employer
-            match. It's an instant 50–100% return on your money — nothing else
-            in the market guarantees that."
+            &ldquo;Always contribute at least enough to capture your full employer
+            match. It&apos;s an instant 50–100% return on your money — nothing else
+            in the market guarantees that.&rdquo;
           </p>
           <cite className="block mt-3 text-xs font-bold text-muted-foreground not-italic uppercase tracking-widest">
             — Standard Financial Planning Advice
@@ -113,17 +113,17 @@ export function SEOContent() {
           id="limits-heading"
           className="text-2xl font-black text-primary mb-4 tracking-tight"
         >
-          2026 401(k) Contribution Limits (IRS Verified)
+          2026 401(k) Contribution Limits
         </h2>
         <p className="text-base text-muted-foreground leading-relaxed mb-6">
           The IRS updates contribution limits annually to keep pace with
-          inflation. Here are the official 2026 limits:
+          inflation. Here are the 2026 limits this calculator applies:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
-            { label: "Under Age 50",       amount: "$23,500",  note: "Employee elective deferrals" },
-            { label: "Age 50+ Catch-Up",   amount: "$31,000",  note: "Includes $7,500 catch-up" },
-            { label: "Total with Employer", amount: "$70,000",  note: "Combined employer + employee" },
+            { label: "Under Age 50",       amount: "$24,500",  note: "Employee elective deferrals" },
+            { label: "Age 50+ Catch-Up",   amount: "$32,500",  note: "Includes $8,000 catch-up ($35,750 at ages 60–63)" },
+            { label: "Total with Employer", amount: "$72,000",  note: "Annual additions limit (excl. catch-up)" },
           ].map(({ label, amount, note }) => (
             <div
               key={label}
@@ -160,7 +160,7 @@ export function SEOContent() {
             {
               step: "03",
               title: "Choose Low-Cost Index Funds",
-              desc: "A fund charging 1% vs 0.05% in fees can cost you $150,000+ over 30 years. Look for broad-market index funds inside your 401(k) plan options.",
+              desc: "Fees compound against you: on a large balance, a 1% annual fee versus 0.05% can add up to a six-figure difference over 30 years. Look for broad-market index funds inside your 401(k) plan options.",
             },
             {
               step: "04",

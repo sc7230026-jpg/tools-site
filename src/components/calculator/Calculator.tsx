@@ -21,12 +21,12 @@ import {
   Calendar,
 } from "lucide-react";
 import { BreakdownTable } from "./BreakdownTable";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+import { cn } from "@/lib/utils";
+import {
+  project401k,
+  sanitizeInputs,
+  type ProjectionPoint,
+} from "@/lib/calculator";
 
 /* ─── Labelled Slider ──────────────────────────────────── */
 function SliderField({
@@ -48,11 +48,12 @@ function SliderField({
   onChange: (v: number | string) => void;
   tooltip?: string;
 }) {
+  const id = React.useId();
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <label className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
+          <label htmlFor={id} className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
             {label}
           </label>
           {tooltip && (
@@ -64,6 +65,7 @@ function SliderField({
         <span className="text-sm font-black text-primary tabular-nums">{displayValue}</span>
       </div>
       <input
+        id={id}
         type="range"
         min={min}
         max={max}
@@ -106,11 +108,19 @@ function NumberField({
   suffix?: string;
   tooltip?: string;
 }) {
+  const id = React.useId();
   return (
     <div className="space-y-2">
-      <label className="text-[11px] font-black uppercase tracking-widest text-muted-foreground block">
-        {label}
-      </label>
+      <div className="flex items-center gap-1.5">
+        <label htmlFor={id} className="text-[11px] font-black uppercase tracking-widest text-muted-foreground block">
+          {label}
+        </label>
+        {tooltip && (
+          <span title={tooltip} className="cursor-help text-slate-300 hover:text-slate-400 transition-colors">
+            <Info className="h-3.5 w-3.5" />
+          </span>
+        )}
+      </div>
       <div className="relative">
         {prefix && (
           <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/60 pointer-events-none">
@@ -118,6 +128,7 @@ function NumberField({
           </div>
         )}
         <input
+          id={id}
           type="number"
           value={value}
           min={min}
@@ -197,7 +208,7 @@ const ChartPanel = React.memo(function ChartPanel({
   showTable,
   setShowTable,
 }: {
-  data: Array<{ year: number; age: number; balance: number; contributions: number }>;
+  data: ProjectionPoint[];
   isValid: boolean;
   showTable: boolean;
   setShowTable: (v: boolean) => void;
@@ -208,7 +219,7 @@ const ChartPanel = React.memo(function ChartPanel({
         <div>
           <h2 className="font-black text-primary text-base">Growth Trajectory</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Projected 401(k) balance over time
+            Projected 401(k) account balance over time (before withdrawal tax)
           </p>
         </div>
         <button
@@ -323,13 +334,15 @@ export function Calculator() {
   const [inflationRate,     setInflationRate]     = useState<number | string>(2.5);
   const [salaryIncrease,    setSalaryIncrease]    = useState<number | string>(3);
   const [isRoth,            setIsRoth]            = useState(false);
+  const [retirementTaxRate, setRetirementTaxRate] = useState<number | string>(22);
   const [showTable,         setShowTable]         = useState(false);
 
   // Debounced state to completely isolate heavy calculations from rapid UI typing
   const [calcValues, setCalcValues] = useState({
     currentAge: 30, retirementAge: 65, currentSavings: 25000, 
     monthlyContrib: 800, annualSalary: 95000, employerMatch: 50,
-    employerMatchLimit: 6, expectedReturn: 7, inflationRate: 2.5, salaryIncrease: 3
+    employerMatchLimit: 6, expectedReturn: 7, inflationRate: 2.5, salaryIncrease: 3,
+    isRoth: false, retirementTaxRate: 22
   });
 
   useEffect(() => {
@@ -337,27 +350,43 @@ export function Calculator() {
       const parse = (val: string | number, fallback: number) => {
         if (val === "") return fallback;
         const num = Number(val);
-        return Number.isFinite(num) && !Number.isNaN(num) ? num : fallback;
+        return Number.isFinite(num) ? num : fallback;
       };
-      // Clamp ages at the barrier — never allow unsafe values into the engine
-      const MAX_AGE = 120;
-      const MIN_AGE = 0;
+      // Clamp every input to a sane range at the barrier — typed values
+      // bypass the min/max attributes, so nothing unsafe reaches the engine.
+      const clean = sanitizeInputs({
+        currentAge: parse(currentAge, 30),
+        retirementAge: parse(retirementAge, 65),
+        currentSavings: parse(currentSavings, 0),
+        monthlyContribution: parse(monthlyContrib, 0),
+        annualSalary: parse(annualSalary, 0),
+        employerMatchRate: parse(employerMatch, 0),
+        employerMatchLimitPercent: parse(employerMatchLimit, 0),
+        expectedReturnPercent: parse(expectedReturn, 7),
+        inflationPercent: parse(inflationRate, 2.5),
+        salaryGrowthPercent: parse(salaryIncrease, 3),
+        isRoth,
+        retirementTaxRatePercent: parse(retirementTaxRate, 22),
+      });
       setCalcValues({
-        currentAge:        Math.min(Math.max(MIN_AGE, parse(currentAge, 30)), MAX_AGE),
-        retirementAge:     Math.min(Math.max(MIN_AGE, parse(retirementAge, 65)), MAX_AGE),
-        currentSavings:    parse(currentSavings, 0),
-        monthlyContrib:    parse(monthlyContrib, 0),
-        annualSalary:      parse(annualSalary, 0),
-        employerMatch:     parse(employerMatch, 0),
-        employerMatchLimit:parse(employerMatchLimit, 0),
-        expectedReturn:    parse(expectedReturn, 7),
-        inflationRate:     parse(inflationRate, 2.5),
-        salaryIncrease:    parse(salaryIncrease, 3)
+        currentAge: clean.currentAge,
+        retirementAge: clean.retirementAge,
+        currentSavings: clean.currentSavings,
+        monthlyContrib: clean.monthlyContribution,
+        annualSalary: clean.annualSalary,
+        employerMatch: clean.employerMatchRate,
+        employerMatchLimit: clean.employerMatchLimitPercent,
+        expectedReturn: clean.expectedReturnPercent,
+        inflationRate: clean.inflationPercent,
+        salaryIncrease: clean.salaryGrowthPercent,
+        isRoth: clean.isRoth,
+        retirementTaxRate: clean.retirementTaxRatePercent,
       });
     }, 300); // 300ms calculation barrier
     return () => clearTimeout(timer);
   }, [currentAge, retirementAge, currentSavings, monthlyContrib, annualSalary,
-      employerMatch, employerMatchLimit, expectedReturn, inflationRate, salaryIncrease]);
+      employerMatch, employerMatchLimit, expectedReturn, inflationRate, salaryIncrease,
+      isRoth, retirementTaxRate]);
 
   const fmt = useCallback(
     (val: number) =>
@@ -365,112 +394,24 @@ export function Calculator() {
     []
   );
 
-  const results = useMemo(() => {
-    // 1. Safe numeric parsing & finite validation from debounced state
-    const { 
-      currentAge, retirementAge, currentSavings, monthlyContrib, annualSalary, 
-      employerMatch, employerMatchLimit, expectedReturn, inflationRate, salaryIncrease 
-    } = calcValues;
-
-    const getSafeNumber = (val: any, min: number = 0, fallback: number = 0) => {
-      const num = Number(val);
-      if (typeof num !== "number" || !Number.isFinite(num) || Number.isNaN(num)) return fallback;
-      return Math.max(min, num);
-    };
-
-    const safeCurrentAge = getSafeNumber(currentAge, 0, 30);
-    const safeRetirementAge = getSafeNumber(retirementAge, 0, 65);
-    const safeCurrentSavings = getSafeNumber(currentSavings, 0, 0);
-    const safeMonthlyContrib = getSafeNumber(monthlyContrib, 0, 0);
-    const safeAnnualSalary = getSafeNumber(annualSalary, 0, 0);
-    const safeEmployerMatch = getSafeNumber(employerMatch, 0, 0);
-    const safeEmployerMatchLimit = getSafeNumber(employerMatchLimit, 0, 0);
-    const safeExpectedReturn = getSafeNumber(expectedReturn, -100, 7); 
-    const safeInflationRate = getSafeNumber(inflationRate, -100, 2.5);
-    const safeSalaryIncrease = getSafeNumber(salaryIncrease, -100, 3);
-
-    // Safe fallback state
-    const generateFallback = () => ({
-      data: [],
-      total: 0,
-      contributed: 0,
-      growth: 0,
-      inflationAdjusted: 0,
-      monthlyIncome: 0,
-      isValid: false,
-    });
-
-    // 2. Relationship validation
-    if (safeRetirementAge <= safeCurrentAge) {
-      return generateFallback();
-    }
-
-    // 3. Safe projection limit
-    let calculatedYears = safeRetirementAge - safeCurrentAge;
-    if (!Number.isFinite(calculatedYears) || calculatedYears < 0) {
-      return generateFallback();
-    }
-
-    const MAX_PROJECTION_YEARS = 100;
-    const safeYears = Math.min(calculatedYears, MAX_PROJECTION_YEARS);
-    
-    // 4. Bounded calculation with Finite-result validation
-    const data: Array<{ year: number; age: number; balance: number; contributions: number }> = [];
-    let balance = safeCurrentSavings;
-    let totalContributed = safeCurrentSavings;
-    let salary = safeAnnualSalary;
-    
-    const MAX_SAFE_FINANCIAL = 1e15; // 1 quadrillion absolute cap to avoid Infinity logic
-
-    for (let i = 0; i <= safeYears; i++) {
-      // Ensure intermediate values stay finite and don't explode before calculating
-      if (!Number.isFinite(balance) || !Number.isFinite(totalContributed) || !Number.isFinite(salary)) {
-        break; // break loop safely if bounds exceeded somehow
-      }
-
-      const yearEmployeeCont = safeMonthlyContrib * 12;
-      const matchLimit = salary * (safeEmployerMatchLimit / 100);
-      const yearEmployerCont = Math.min(yearEmployeeCont, matchLimit) * (safeEmployerMatch / 100);
-      const totalYearCont = yearEmployeeCont + yearEmployerCont;
-
-      // 5. Build bounded, validated chart data
-      data.push({
-        year: i,
-        age: safeCurrentAge + i,
-        balance: Math.min(Math.max(0, Math.round(balance)), MAX_SAFE_FINANCIAL),
-        contributions: Math.min(Math.max(0, Math.round(totalContributed)), MAX_SAFE_FINANCIAL),
-      });
-
-      // Advance one year
-      balance += totalYearCont + balance * (safeExpectedReturn / 100);
-      totalContributed += totalYearCont;
-      salary *= 1 + safeSalaryIncrease / 100;
-
-      // Cap at arbitrary large number to prevent Infinity during massive inputs
-      balance = Math.min(balance, MAX_SAFE_FINANCIAL);
-      totalContributed = Math.min(totalContributed, MAX_SAFE_FINANCIAL);
-      salary = Math.min(salary, MAX_SAFE_FINANCIAL);
-    }
-
-    // 6. Final chart array constraint check
-    if (!Array.isArray(data) || data.length > MAX_PROJECTION_YEARS + 1) {
-       return generateFallback();
-    }
-
-    const inflFactor = Math.pow(1 + safeInflationRate / 100, safeYears);
-    const inflationAdjusted = (Number.isFinite(inflFactor) && inflFactor > 0) ? balance / inflFactor : balance;
-
-    // Double check final values are finite before returning
-    return {
-      data,
-      total: Number.isFinite(balance) ? balance : 0,
-      contributed: Number.isFinite(totalContributed) ? totalContributed : 0,
-      growth: Number.isFinite(balance) && Number.isFinite(totalContributed) ? Math.max(0, balance - totalContributed) : 0,
-      inflationAdjusted: Number.isFinite(inflationAdjusted) ? Math.min(inflationAdjusted, MAX_SAFE_FINANCIAL) : 0,
-      monthlyIncome: Number.isFinite(inflationAdjusted) ? Math.min((inflationAdjusted * 0.04) / 12, MAX_SAFE_FINANCIAL) : 0,
-      isValid: true,
-    };
-  }, [calcValues]);
+  const results = useMemo(
+    () =>
+      project401k({
+        currentAge: calcValues.currentAge,
+        retirementAge: calcValues.retirementAge,
+        currentSavings: calcValues.currentSavings,
+        monthlyContribution: calcValues.monthlyContrib,
+        annualSalary: calcValues.annualSalary,
+        employerMatchRate: calcValues.employerMatch,
+        employerMatchLimitPercent: calcValues.employerMatchLimit,
+        expectedReturnPercent: calcValues.expectedReturn,
+        inflationPercent: calcValues.inflationRate,
+        salaryGrowthPercent: calcValues.salaryIncrease,
+        isRoth: calcValues.isRoth,
+        retirementTaxRatePercent: calcValues.retirementTaxRate,
+      }),
+    [calcValues]
+  );
 
   return (
     <div className="space-y-8" id="calculator-tool">
@@ -479,10 +420,15 @@ export function Calculator() {
       <div className="bg-primary rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-1">
-            Estimated 401(k) Balance at Retirement
+            Estimated Balance at Retirement (After Tax)
           </p>
           <p className="text-4xl font-black text-white tracking-tighter tabular-nums">
-            {fmt(results.total)}
+            {fmt(results.afterTaxBalance)}
+          </p>
+          <p className="text-xs text-white/50 font-medium mt-1">
+            {calcValues.isRoth
+              ? "Roth: qualified withdrawals are tax-free, so this is the full account balance."
+              : `Account balance before tax: ${fmt(results.totalBalance)} · after ${calcValues.retirementTaxRate}% withdrawal tax: ${fmt(results.afterTaxBalance)}`}
           </p>
         </div>
         <div className="flex flex-col sm:items-end gap-1">
@@ -491,7 +437,7 @@ export function Calculator() {
             <span>In {Math.max(0, calcValues.retirementAge - calcValues.currentAge)} years · Age {calcValues.retirementAge}</span>
           </div>
           <p className="text-xs text-white/40 font-medium">
-            {isRoth ? "Roth 401(k) — Tax-Free Withdrawals" : "Traditional 401(k) — Pre-Tax Contributions"}
+            {calcValues.isRoth ? "Roth 401(k) — Tax-Free Withdrawals" : `Traditional 401(k) — Withdrawals Taxed at ${calcValues.retirementTaxRate}%`}
           </p>
         </div>
       </div>
@@ -533,6 +479,17 @@ export function Calculator() {
                 ? "Roth 401(k): You pay taxes now and enjoy tax-free withdrawals in retirement."
                 : "Traditional 401(k): Contributions reduce taxable income today; withdrawals are taxed later."}
             </p>
+            {!isRoth && (
+              <NumberField
+                label="Retirement Tax Rate"
+                value={retirementTaxRate}
+                onChange={setRetirementTaxRate}
+                min={0}
+                max={50}
+                suffix="%"
+                tooltip="Estimated tax rate on Traditional 401(k) withdrawals in retirement"
+              />
+            )}
           </div>
 
           <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5 shadow-soft">
@@ -601,12 +558,8 @@ export function Calculator() {
               />
             </div>
             <div className="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3 text-xs font-bold text-accent">
-              ✓ Your employer adds{" "}
-              {fmt(
-                Math.min(Number(monthlyContrib) * 12, Number(annualSalary) * (Number(employerMatchLimit) / 100)) *
-                  (Number(employerMatch) / 100)
-              )}{" "}
-              / year in free matching contributions.
+              ✓ At these settings your employer adds {fmt(results.firstYearEmployerMatch)} in
+              matching contributions in the first year (after IRS limits).
             </div>
           </div>
 
@@ -623,7 +576,7 @@ export function Calculator() {
               max={15}
               step={0.5}
               onChange={setExpectedReturn}
-              tooltip="Historical S&P 500 average: ~7% after inflation"
+              tooltip="Assumed nominal return before inflation and fees — not a guarantee"
             />
             <SliderField
               label="Inflation Rate"
@@ -652,7 +605,7 @@ export function Calculator() {
               setCurrentAge(30); setRetirementAge(65); setCurrentSavings(25000);
               setMonthlyContrib(800); setAnnualSalary(95000); setEmployerMatch(50);
               setEmployerMatchLimit(6); setExpectedReturn(7); setInflationRate(2.5);
-              setSalaryIncrease(3); setIsRoth(false);
+              setSalaryIncrease(3); setIsRoth(false); setRetirementTaxRate(22);
             }}
             className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-slate-200 text-xs font-bold text-muted-foreground hover:text-primary hover:border-slate-300 transition-all"
           >
@@ -665,9 +618,13 @@ export function Calculator() {
         <div className="lg:col-span-7 space-y-6">
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <StatCard label="Total Balance"      value={fmt(results.total)}           />
-            <StatCard label="In Today's Dollars" value={fmt(results.inflationAdjusted)} />
-            <StatCard label="Total Contributed"  value={fmt(results.contributed)}     />
+            <StatCard
+              label="After-Tax Balance"
+              value={fmt(results.afterTaxBalance)}
+              sub={calcValues.isRoth ? "Tax-free (Roth)" : `Before tax: ${fmt(results.totalBalance)}`}
+            />
+            <StatCard label="In Today's Dollars" value={fmt(results.inflationAdjusted)} sub="After tax, inflation-adjusted" />
+            <StatCard label="Total Contributed"  value={fmt(results.totalContributed)} sub="Incl. starting balance & employer match" />
             <StatCard label="Compound Growth"    value={fmt(results.growth)}  accent  />
           </div>
 
@@ -681,7 +638,7 @@ export function Calculator() {
                 <span className="text-sm font-bold text-muted-foreground"> / month</span>
               </p>
               <p className="text-[11px] text-muted-foreground mt-1">
-                Based on the 4% safe withdrawal rule, inflation-adjusted
+                4% withdrawal rule on the after-tax balance, in today&apos;s dollars
               </p>
             </div>
             <div className="hidden sm:flex w-14 h-14 bg-emerald-50 rounded-2xl items-center justify-center text-accent flex-shrink-0">
@@ -695,6 +652,34 @@ export function Calculator() {
             showTable={showTable}
             setShowTable={setShowTable}
           />
+
+          {results.warnings.length > 0 && (
+            <div
+              role="alert"
+              className="bg-amber-50 border border-amber-200 rounded-2xl px-6 py-5 space-y-2"
+            >
+              <p className="text-xs font-black uppercase tracking-widest text-amber-800">
+                IRS limits applied to your inputs
+              </p>
+              {results.warnings.map((warning) => (
+                <p key={warning.kind} className="text-sm text-amber-900 leading-relaxed">
+                  {warning.message}
+                </p>
+              ))}
+            </div>
+          )}
+
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
+            Assumptions: 2026 IRS limits ($24,500 elective deferral under 50;
+            $32,500 from age 50; $35,750 at ages 60–63; $72,000 annual
+            additions; $360,000 compensation cap) are held constant for every
+            projection year. Contributions are added at year-end and earn no
+            return in the year they are made. Your monthly contribution stays
+            fixed in dollar terms; salary growth raises your salary and the
+            employer-match cap each year. The chart shows the account balance
+            before withdrawal tax. Returns are hypothetical, before fees, and
+            not guaranteed. This is an educational estimate, not financial advice.
+          </p>
         </div>
       </div>
     </div>

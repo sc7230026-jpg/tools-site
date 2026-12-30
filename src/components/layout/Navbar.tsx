@@ -18,7 +18,7 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Calculator", href: "/" },
+    { name: "Calculator", href: "/calculator" },
     { name: "Blog",       href: "/blog" },
     { name: "About",      href: "/about" },
     { name: "Contact",    href: "/contact" },
