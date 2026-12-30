@@ -3,17 +3,16 @@ import type { Metadata } from "next";
 /**
  * Central site configuration.
  *
- * OWNER ACTION REQUIRED before launch:
- * - Set NEXT_PUBLIC_SITE_URL to the real production domain
- *   (e.g. "https://www.yourdomain.com"). Until then canonical URLs,
- *   Open Graph URLs, schema, sitemap and robots fall back to
- *   http://localhost:3000 so nothing points at a domain we don't own.
+ * Production domain: https://401k-retirement-savings-calculator.vercel.app
+ * (tools-site-drab.vercel.app redirects to it). Override with
+ * NEXT_PUBLIC_SITE_URL if a custom domain is added later.
  * - Set NEXT_PUBLIC_CONTACT_EMAIL to a real inbox for the contact form.
  *   Until then the form honestly tells visitors email contact is not
  *   configured yet instead of faking a successful send.
  */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://401k-retirement-savings-calculator.vercel.app"
 ).replace(/\/$/, "");
 
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
