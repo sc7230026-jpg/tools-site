@@ -14,9 +14,9 @@ import { articles } from "@/lib/blog";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Retirement Insights & 401(k) Guides (2026)",
+  title: "401(k) Guides: Match, Roth vs Traditional, Vesting & Withdrawals",
   description:
-    "Plain-English 401(k) guides: employer match, Roth vs Traditional tax brackets, the 4% withdrawal rule, and vesting schedules — using 2026 IRS limits.",
+    "Plain-English 401(k) guides and retirement planning resources: maximizing your employer match, Traditional vs. Roth tax brackets, the 4% withdrawal rule, and vesting schedules — with 2026–2027 IRS limits and sources.",
   path: "/blog",
 });
 
@@ -33,9 +33,9 @@ export default function BlogHubPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Blog",
-            name: "RetireSmart Insights",
+            name: "RetireSmart 401(k) Guides",
             description:
-              "Retirement planning resources and 401(k) tax strategy guides.",
+              "401(k) guides and retirement planning resources: employer match, Traditional vs. Roth taxes, withdrawal rules, and vesting schedules.",
             url: absoluteUrl("/blog"),
             publisher: {
               "@type": "Organization",
@@ -71,10 +71,10 @@ export default function BlogHubPage() {
               401(k) Guides
             </div>
             <h1 className="text-4xl sm:text-5xl font-black text-primary leading-tight tracking-tight">
-              Retirement Insights & <span className="text-accent">401(k) Strategy</span>
+              401(k) Guides for <span className="text-accent">Retirement Planning</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              Plain-English guides to employer match, Roth vs Traditional taxes, withdrawal rules, and vesting — written around the 2026 IRS limits our calculator applies.
+              Plain-English 401(k) guides to employer match, Traditional vs. Roth taxes, withdrawal rules, and vesting schedules — checked against published IRS figures, with sources and worked examples in every guide.
             </p>
           </div>
         </div>
@@ -98,7 +98,7 @@ export default function BlogHubPage() {
                   <TrendingUp className="h-6 w-6" />
                 </div>
                 <div className="text-2xl font-black text-primary tracking-tight leading-snug">
-                  Compounding Wealth in 2026
+                  Get the Full Employer Match
                 </div>
               </div>
 
@@ -219,17 +219,19 @@ export default function BlogHubPage() {
               How We Write These Guides
             </h2>
             <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto text-base">
-              These guides are educational, not personal financial advice. We base the
-              contribution limits and tax figures on the published 2026 IRS numbers, show
-              our assumptions, and link each guide back to the calculator so you can test
-              the numbers against your own situation. We are not financial advisors.
+              These guides are educational, not personal financial advice, and we are not
+              financial advisors. Contribution limits and tax figures are checked against
+              IRS publications and reviewed each November, when the IRS announces the next
+              year&apos;s limits. Every guide shows its worked examples and sources, and
+              links back to the calculator so you can test the numbers against your own
+              situation.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-8 text-xs font-bold text-primary/70">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-finance-blue" />
-              <span>2026 IRS figures</span>
+              <span>IRS figures, reviewed each November</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-finance-blue" />

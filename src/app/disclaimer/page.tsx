@@ -39,17 +39,17 @@ export default function DisclaimerPage() {
           <section>
             <h2 className="text-2xl font-bold text-primary mb-4 border-b pb-2">2. Projections and Estimates</h2>
             <p>
-              The 401(k) calculator and other tools on this site provide estimates based on the information you provide and general financial assumptions. These projections are hypothetical and do not guarantee future results.
+              The 401(k) calculator on this site provides estimates based on the information you provide and the assumptions shown with the results. It projects a single assumed return year by year; it does not model investment fees, Social Security benefits, or state taxes. These projections are hypothetical, are not a prediction, and do not guarantee future results.
             </p>
             <p className="mt-4">
-              Actual investment returns, inflation, and tax rates will vary over time, which will significantly impact the final outcome of your retirement savings.
+              Actual investment returns, inflation, and tax rates will vary over time, which will significantly impact the final outcome of your retirement savings. Historical figures cited in our guides, such as withdrawal-rate research, describe past periods and do not guarantee that any strategy will succeed in the future.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-primary mb-4 border-b pb-2">3. Accuracy of Information</h2>
             <p>
-              While we strive to ensure that the information on this website is accurate and up to date, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the website or the information, products, services, or related graphics contained on the website.
+              We check contribution limits and tax figures against IRS publications, cite sources in our guides, and review limits each November when the IRS announces the next year&apos;s figures. Even so, rules change and plan documents differ, so we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the website or its information. Always confirm figures that affect your decisions against IRS.gov and your own plan documents.
             </p>
           </section>
 

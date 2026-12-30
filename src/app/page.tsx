@@ -18,17 +18,20 @@ import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Free 401(k) Retirement Calculator 2026",
+    title: "Free 401(k) Calculator — Employer Match, Roth vs Traditional",
   description:
-    "Use our free 401(k) retirement calculator to estimate your savings growth, employer match, and monthly retirement income. Compare Roth vs Traditional after tax, with 2026 IRS limits applied.",
+    "Free 401(k) calculator: project your retirement savings growth with employer match, compare Roth vs Traditional after tax, and see monthly income using 2026–2027 IRS limits.",
     path: "/",
   }),
   // Same-segment title: the layout template does not apply here.
-  title: { absolute: "Free 401(k) Retirement Calculator 2026 | RetireSmart" },
+  title: {
+    absolute:
+      "Free 401(k) Calculator — Employer Match, Roth vs Traditional | RetireSmart",
+  },
 };
 
 const trustBadges = [
-  { icon: BadgeCheck, label: "2026 IRS limit: $24,500", color: "text-finance-blue" },
+  { icon: BadgeCheck, label: "2026–2027 IRS limits: $24,500 / $25,500", color: "text-finance-blue" },
   { icon: Lock,        label: "Runs in your browser — no data sent", color: "text-finance-blue" },
   { icon: ShieldCheck, label: "Free, no sign-up",        color: "text-finance-blue" },
   { icon: Clock,       label: "Roth vs Traditional, after tax",        color: "text-accent"       },
@@ -38,17 +41,17 @@ const howItWorks = [
   {
     step: "01",
     title: "Enter your details",
-    desc: "Input your current age, salary, savings balance, and monthly contribution amount.",
+    desc: "Input your current age, salary, current savings balance, and how much you contribute each month.",
   },
   {
     step: "02",
     title: "Set your assumptions",
-    desc: "Adjust expected return, employer match, inflation rate, and salary growth to match your situation.",
+    desc: "Adjust expected return, employer match rate and up-to percentage, inflation, salary growth, and retirement tax rate.",
   },
   {
     step: "03",
     title: "See your projection",
-    desc: "Get an instant, visual breakdown of your retirement balance, monthly income, and growth trajectory.",
+    desc: "See your projected balance, contributions vs. growth, after-tax Roth and Traditional outcomes, and monthly income in today's dollars.",
   },
 ];
 
@@ -67,7 +70,7 @@ export default function Home() {
             operatingSystem: "All",
             applicationCategory: "FinanceApplication",
             description:
-              "Free 401(k) retirement savings calculator with Roth vs Traditional comparison, employer match, and inflation adjustments.",
+              "Free 401(k) calculator with employer match, Roth vs Traditional after-tax comparison, inflation-adjusted monthly income, and 2026–2027 IRS contribution limits.",
             url: absoluteUrl("/calculator"),
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           }),
@@ -131,9 +134,10 @@ export default function Home() {
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl font-medium">
-              Estimate how much your 401(k) could be worth at retirement.
-              Adjust contributions, employer match, and tax strategy — and see
-              your results update instantly.
+              Estimate how much your 401(k) could be worth at retirement — free,
+              with employer match, Roth vs. Traditional after tax, and the
+              2026–2027 IRS limits explained. Adjust the inputs and see your
+              results update instantly.
             </p>
           </div>
 
@@ -203,7 +207,7 @@ export default function Home() {
                 </p>
                 <p className="font-bold text-primary">RetireSmart Team</p>
                 <p className="text-xs text-muted-foreground">
-                  2026 IRS limits, employer match and withdrawal tax, modelled in your browser
+                  2026 IRS limits applied (2027 limits explained below), employer match and withdrawal tax, modelled in your browser
                 </p>
               </div>
             </div>
@@ -218,7 +222,7 @@ export default function Home() {
               </div>
               <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-xl border border-slate-100 shadow-sm text-xs font-bold text-primary/60">
                 <TrendingUp className="h-4 w-4 text-accent" aria-hidden="true" />
-                2026 IRS Limits
+                2026–2027 IRS Limits
               </div>
             </div>
           </div>

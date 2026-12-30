@@ -5,9 +5,9 @@ import { contactEmail, pageMetadata } from "@/lib/site";
 import { ContactForm } from "@/components/shared/ContactForm";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us",
+  title: "Contact RetireSmart",
   description:
-    "Questions about the RetireSmart 401(k) calculator or guides? Send us a message.",
+    "Contact RetireSmart with questions or corrections about the 401(k) calculator and guides.",
   path: "/contact",
 });
 
@@ -99,7 +99,11 @@ export default function ContactPage() {
               <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 p-8 md:p-12">
                 <div className="mb-10">
                   <h2 className="text-3xl font-bold tracking-tight text-primary mb-2">Send an inquiry</h2>
-                  <p className="text-muted-foreground font-medium">Tell us what you need. The form opens your email app — nothing is stored on this site.</p>
+                  <p className="text-muted-foreground font-medium">
+                    {contactEmail
+                      ? "Tell us what you need. The form opens your email app with the message pre-filled — nothing is stored on this site."
+                      : "Email contact is not configured yet, so this form cannot send a message right now. It will tell you plainly rather than pretend to send. The calculator and guides need no sign-up in the meantime."}
+                  </p>
                 </div>
                 <ContactForm />
               </div>

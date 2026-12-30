@@ -10,6 +10,33 @@ export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
 }
 
+/** Renders [label](href) links inside article paragraph text. */
+function renderParagraph(paragraph: string) {
+  const parts = paragraph.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!match) return <React.Fragment key={index}>{part}</React.Fragment>;
+    const [, label, href] = match;
+    const className =
+      "font-semibold text-accent underline underline-offset-2 hover:text-accent-dark transition-colors";
+    return href.startsWith("/") ? (
+      <Link key={index} href={href} className={className}>
+        {label}
+      </Link>
+    ) : (
+      <a
+        key={index}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {label}
+      </a>
+    );
+  });
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -45,6 +72,7 @@ export default async function BlogArticlePage({
             "@type": "BlogPosting",
             headline: article.title,
             description: article.excerpt,
+            dateModified: "2026-12-30",
             url: absoluteUrl(`/blog/${article.slug}`),
             author: { "@type": "Organization", name: "RetireSmart Team" },
             publisher: {
@@ -95,7 +123,7 @@ export default async function BlogArticlePage({
               <p className="text-xs font-black text-primary">RetireSmart Team</p>
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-1">
                 <Clock className="h-3 w-3" aria-hidden="true" />
-                {article.readTime}
+                {article.readTime} · Last updated December 30, 2026
               </p>
             </div>
           </div>
@@ -115,7 +143,7 @@ export default async function BlogArticlePage({
                     key={index}
                     className="text-base text-muted-foreground leading-relaxed mb-4"
                   >
-                    {paragraph}
+                    {renderParagraph(paragraph)}
                   </p>
                 ))}
               </section>
@@ -147,8 +175,8 @@ export default async function BlogArticlePage({
             <strong className="text-muted-foreground/80">Disclaimer:</strong>{" "}
             This article is for educational purposes only and is not financial
             advice. We are not financial advisors. Contribution limits shown
-            are the 2026 IRS figures; check IRS.gov and your plan documents
-            for your situation.
+            are the published 2026 and 2027 IRS figures; check IRS.gov and
+            your plan documents for your situation.
           </p>
         </div>
       </section>

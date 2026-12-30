@@ -5,7 +5,7 @@ import { contactEmail, pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How RetireSmart handles your data: calculator inputs stay in your browser, no accounts, no newsletter, no analytics trackers.",
+    "How RetireSmart handles your data: the calculator runs in your browser and does not send your inputs anywhere; no accounts and no newsletter.",
   path: "/privacy",
 });
 
@@ -30,10 +30,15 @@ export default function PrivacyPage() {
             <h2 className="text-2xl font-bold text-primary mb-4">2. Information We Collect</h2>
             <p>
               The financial figures you enter into the calculator are
-              processed locally in your browser and are not sent to or stored
-              on a server. There are no user accounts and no newsletter, so
-              we do not collect email addresses for marketing. This site does
-              not run analytics or advertising trackers.
+              processed locally in your browser; the calculator does not send
+              your inputs to a server or store them. There are no user
+              accounts and no newsletter, so we do not collect email
+              addresses for marketing. The site&apos;s own code includes no
+              analytics or advertising trackers. Like most websites, the
+              hosting provider that serves these pages may keep standard
+              server logs (such as IP address and pages requested) under its
+              own policies; those logs do not include your calculator
+              inputs, which never leave your browser.
             </p>
           </section>
 
@@ -41,10 +46,11 @@ export default function PrivacyPage() {
             <h2 className="text-2xl font-bold text-primary mb-4">3. How We Use Your Information</h2>
             <p>
               The only information that can reach us is what you choose to
-              send through the contact form. That form opens your own email
-              app with the message pre-filled; nothing is submitted to or
-              stored by this website. If you email us, we use your message
-              only to reply to you.
+              email us. When a contact email address is configured, the
+              contact form opens your own email app with the message
+              pre-filled; nothing is submitted to or stored by this website,
+              and if no address is configured the form sends nothing at all.
+              If you email us, we use your message only to reply to you.
             </p>
           </section>
 
@@ -53,7 +59,7 @@ export default function PrivacyPage() {
             <p>
               Because calculator inputs never leave your browser, there is no
               database of your financial figures for anyone to breach. Email
-              you send us is handled by our email provider like any other
+              you send us travels through email providers like any other
               email. No method of transmission over the internet is perfectly
               secure, so please do not email account numbers or passwords.
             </p>
